@@ -2,7 +2,7 @@ import { IconCheck, IconClockHour4, IconLockFilled, IconRoute, IconStarFilled, I
 import { router } from 'expo-router';
 import { type ComponentRef, useEffect, useMemo, useRef } from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, FadeIn, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -92,6 +92,7 @@ export default function Carte() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView ref={scroll} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 130 }}>
+        <Animated.View entering={FadeIn.duration(320)}>
         <View style={{ paddingHorizontal: 24, marginBottom: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Heading lead="Votre" main="parcours" size={38} />
           <View
@@ -179,6 +180,7 @@ export default function Carte() {
             );
           })}
         </View>
+              </Animated.View>
       </ScrollView>
       <TabBar active="carte" />
     </View>

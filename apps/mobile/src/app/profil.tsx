@@ -3,6 +3,7 @@ import { IconAward, IconCheck, IconChevronRight, IconShieldCheck, IconCrown, Ico
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TabBar } from '@/components/TabBar';
@@ -49,6 +50,7 @@ export default function Profil() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 120 }}>
+        <Animated.View entering={FadeInDown.duration(380)}>
         <Stage height={110 + insets.top}>
           <Display size={110} color="#FFFFFF" style={{ position: 'absolute', right: 18, top: insets.top, opacity: 0.22, letterSpacing: 5 }}>
             MOLY
@@ -175,6 +177,7 @@ export default function Profil() {
             </View>
           </View>
         </View>
+              </Animated.View>
       </ScrollView>
       <TabBar active="profil" />
     </View>

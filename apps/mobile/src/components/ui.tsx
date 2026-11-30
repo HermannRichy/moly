@@ -1,6 +1,6 @@
 import type { Icon } from '@tabler/icons-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import type { ReactNode } from 'react';
+import { Children, type ReactNode } from 'react';
 import {
   Image,
   Pressable,
@@ -12,13 +12,14 @@ import {
   View,
   type ViewStyle,
 } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
 import { buzz, playSound } from '@/lib/feedback';
 import { useTheme } from '@/theme/ThemeProvider';
+import { BLUE, BLUE_DARK, fonts } from '@/theme/tokens';
 
 import { Moliere, type Mood } from './moliere/Moliere';
-import { BLUE, BLUE_DARK, fonts } from '@/theme/tokens';
 
 const GRAIN = require('@/assets/images/grain.png');
 export type { Mood };
@@ -303,5 +304,18 @@ export function ProgressBar({ value, max }: { value: number; max: number }) {
       style={{ height: 10, borderRadius: 5, backgroundColor: t.soft, overflow: 'hidden' }}>
       <View style={{ width: `${pct * 100}%`, height: 10, borderRadius: 5, backgroundColor: BLUE }} />
     </View>
+  );
+}
+
+/** Fait apparaître les blocs d'un écran les uns après les autres, à chaque arrivée sur l'écran. */
+export function Stagger({ children, step = 60 }: { children: ReactNode; step?: number }) {
+  return (
+    <>
+      {Children.toArray(children).map((child, i) => (
+        <Animated.View key={i} entering={FadeInDown.delay(Math.min(i, 8) * step).duration(360)}>
+          {child}
+        </Animated.View>
+      ))}
+    </>
   );
 }

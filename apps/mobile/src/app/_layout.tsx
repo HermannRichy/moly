@@ -44,15 +44,15 @@ function Shell() {
   return (
     <>
       <StatusBar style={t.name === 'sombre' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg } }}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: t.bg }, animation: 'ios_from_right', animationDuration: 280 }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="connexion" options={{ animation: 'fade' }} />
         <Stack.Screen name="onboarding" />
-        <Stack.Screen name="accueil" options={{ animation: 'none' }} />
-        <Stack.Screen name="carte" options={{ animation: 'none' }} />
-        <Stack.Screen name="ligue" options={{ animation: 'none' }} />
-        <Stack.Screen name="revisions" options={{ animation: 'none' }} />
-        <Stack.Screen name="profil" options={{ animation: 'none' }} />
+        <Stack.Screen name="accueil" options={{ animation: 'fade', animationDuration: 180 }} />
+        <Stack.Screen name="carte" options={{ animation: 'fade', animationDuration: 180 }} />
+        <Stack.Screen name="ligue" options={{ animation: 'fade', animationDuration: 180 }} />
+        <Stack.Screen name="revisions" options={{ animation: 'fade', animationDuration: 180 }} />
+        <Stack.Screen name="profil" options={{ animation: 'fade', animationDuration: 180 }} />
         <Stack.Screen name="reglages" />
         <Stack.Screen name="expressions" />
         <Stack.Screen name="boutique" options={{ animation: 'slide_from_bottom' }} />
@@ -60,7 +60,7 @@ function Shell() {
         <Stack.Screen name="lecon/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="revision" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="defi/[act]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
-        <Stack.Screen name="resultat" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="resultat" options={{ animation: 'fade_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="serie" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="coffre" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="credits" />

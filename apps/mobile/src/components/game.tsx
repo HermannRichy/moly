@@ -2,7 +2,7 @@ import { IconBoltFilled, IconDiamondFilled, IconFlameFilled, IconSnowflake } fro
 import { router } from 'expo-router';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Pressable, type StyleProp, Text, type TextStyle, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming, ZoomIn } from 'react-native-reanimated';
 
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -122,7 +122,7 @@ export function Cost({ value, inverted }: { value: number; inverted?: boolean })
 }
 
 /** Semaine de série : flamme pour un jour validé, flocon pour un jour sauvé par un gel. */
-export function WeekStrip({ days, today }: { days: { day: string; kind: 'lesson' | 'freeze' | null }[]; today: string }) {
+export function WeekStrip({ days, today, celebrateToday = false }: { days: { day: string; kind: 'lesson' | 'freeze' | null }[]; today: string; celebrateToday?: boolean }) {
   const { t } = useTheme();
   const letters = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
   return (
@@ -136,9 +136,11 @@ export function WeekStrip({ days, today }: { days: { day: string; kind: 'lesson'
           <View key={d.day} style={{ flex: 1, alignItems: 'center', gap: 6 }}>
             <Text style={{ fontFamily: fonts.semibold, fontSize: 13, color: isToday ? t.ink : t.muted }}>{letter}</Text>
             {d.kind === 'lesson' ? (
-              <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center' }}>
+              <Animated.View
+                entering={isToday && celebrateToday ? ZoomIn.delay(900).springify().damping(8) : undefined}
+                style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center' }}>
                 <IconFlameFilled size={18} color="#FFFFFF" />
-              </View>
+              </Animated.View>
             ) : d.kind === 'freeze' ? (
               <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: ICE, alignItems: 'center', justifyContent: 'center' }}>
                 <IconSnowflake size={18} color="#0A0A0A" />

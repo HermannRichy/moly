@@ -1,13 +1,11 @@
-import { IconFlameFilled, IconSnowflake } from '@tabler/icons-react-native';
+import { IconSnowflake } from '@tabler/icons-react-native';
 import { router } from 'expo-router';
-import { useEffect } from 'react';
 import { View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ICE, WeekStrip } from '@/components/game';
-import { Body, Button, Card, Moliere, Display, Heading, Stage } from '@/components/ui';
-import { playSound } from '@/lib/feedback';
+import { StreakFlame } from '@/components/StreakFlame';
+import { Body, Button, Card, Heading, Moliere, Stage } from '@/components/ui';
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -15,16 +13,6 @@ export default function Serie() {
   const { t } = useTheme();
   const { me } = useGame();
   const insets = useSafeAreaInsets();
-  const scale = useSharedValue(0.4);
-  const flicker = useSharedValue(1);
-
-  useEffect(() => {
-    playSound('serie');
-    scale.value = withSpring(1, { damping: 7, stiffness: 120 });
-    flicker.value = withSequence(withTiming(1.12, { duration: 260, easing: Easing.out(Easing.quad) }), withTiming(1, { duration: 320 }));
-  }, [scale, flicker]);
-  const flameStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value * flicker.value }] }));
-
   if (!me) return null;
   const count = me.streak.count;
   const usedFreeze = me.streak.days.some((d) => d.kind === 'freeze');
@@ -33,12 +21,9 @@ export default function Serie() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stage height={380 + insets.top}>
-        <Animated.View style={[{ position: 'absolute', left: 0, right: 0, top: insets.top + 60, alignItems: 'center' }, flameStyle]}>
-          <IconFlameFilled size={230} color="rgba(255,255,255,0.18)" />
-          <Display size={130} color="#FFFFFF" style={{ position: 'absolute', top: 70 }} accessibilityLabel={`${count} jours de série`}>
-            {String(count)}
-          </Display>
-        </Animated.View>
+        <View style={{ position: 'absolute', left: 0, right: 0, top: insets.top + 56, alignItems: 'center' }}>
+          <StreakFlame from={Math.max(0, count - 1)} to={count} />
+        </View>
         <Moliere halo size={96} mood="proud" style={{ position: 'absolute', right: 22, bottom: 30 }} />
       </Stage>
       <View style={{ flex: 1, paddingHorizontal: 24, paddingBottom: insets.bottom + 16, gap: 14 }}>
@@ -47,7 +32,7 @@ export default function Serie() {
           {`Revenez demain pour passer à ${count + 1}.`}
         </Body>
         <Card style={{ paddingHorizontal: 14, paddingTop: 10, paddingBottom: 14 }}>
-          <WeekStrip days={me.streak.days} today={me.today} />
+          <WeekStrip days={me.streak.days} today={me.today} celebrateToday />
         </Card>
         <View style={{ paddingVertical: 14, paddingHorizontal: 16, borderRadius: 24, backgroundColor: t.invBg, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: ICE, alignItems: 'center', justifyContent: 'center' }}>

@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Cost } from '@/components/game';
 import { TabBar } from '@/components/TabBar';
-import { Body, Button, Card, Display, Heading, Label, Medal, ProgressBar } from '@/components/ui';
+import { Body, Button, Card, Display, Heading, Label, Medal, ProgressBar, Stagger } from '@/components/ui';
 import type { ReviewItem, ReviewPlan, Stats } from '@/lib/v2';
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -37,6 +37,7 @@ export default function Revisions() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 24, paddingBottom: insets.bottom + 130, gap: 14 }}>
+        <Stagger>
         <Heading lead="Vos" main="révisions" size={40} />
 
         <View style={{ padding: 20, borderRadius: 28, backgroundColor: due > 0 ? BLUE : t.invBg, gap: 12 }}>
@@ -143,6 +144,7 @@ export default function Revisions() {
             <IconChevronRight size={20} color={t.muted} />
           </Card>
         </Pressable>
+              </Stagger>
       </ScrollView>
       <TabBar active="revisions" />
     </View>

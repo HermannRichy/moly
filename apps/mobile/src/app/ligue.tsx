@@ -5,7 +5,7 @@ import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TabBar } from '@/components/TabBar';
-import { Body, Button, Card, Display, Heading } from '@/components/ui';
+import { Body, Button, Card, Display, Heading, Stagger } from '@/components/ui';
 import type { League } from '@/lib/v2';
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -30,6 +30,7 @@ export default function Ligue() {
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 24, paddingBottom: insets.bottom + 130, gap: 14 }}>
+        <Stagger>
         <Heading lead="Ligue" main={league ? league.tierName : 'de la semaine'} size={40} />
         {failed ? (
           <View style={{ gap: 12 }}>
@@ -79,6 +80,7 @@ export default function Ligue() {
             </Card>
           </>
         )}
+              </Stagger>
       </ScrollView>
       <TabBar active="ligue" />
     </View>
