@@ -1,7 +1,8 @@
 import { IconBoltFilled, IconDiamondFilled, IconFlameFilled, IconSnowflake } from '@tabler/icons-react-native';
 import { router } from 'expo-router';
-import { Fragment } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Pressable, type StyleProp, Text, type TextStyle, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -28,6 +29,38 @@ export function Battery({ value, max, width = 30, height = 16 }: { value: number
 }
 
 /** Les trois compteurs du haut de l'accueil : série, gemmes, énergie. */
+/**
+ * Nombre qui défile jusqu'à sa nouvelle valeur et rebondit quand il change
+ * (gemmes gagnées, énergie dépensée, série prolongée).
+ */
+export function AnimatedCount({ value, size = 26, color }: { value: number; size?: number; color?: string }) {
+  const [shown, setShown] = useState(value);
+  const previous = useRef(value);
+  const pop = useSharedValue(1);
+  useEffect(() => {
+    const from = previous.current;
+    previous.current = value;
+    if (from === value) return;
+    pop.value = withSequence(withTiming(1.28, { duration: 140 }), withSpring(1, { damping: 6, stiffness: 200 }));
+    const steps = Math.min(16, Math.abs(value - from));
+    let i = 0;
+    const timer = setInterval(() => {
+      i += 1;
+      setShown(Math.round(from + ((value - from) * i) / steps));
+      if (i >= steps) clearInterval(timer);
+    }, 45);
+    return () => clearInterval(timer);
+  }, [value, pop]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
+  return (
+    <Animated.View style={style}>
+      <Display size={size} color={color}>
+        {String(shown)}
+      </Display>
+    </Animated.View>
+  );
+}
+
 export function Counters() {
   const { t } = useTheme();
   const { me } = useGame();
@@ -41,14 +74,12 @@ export function Counters() {
         onPress={() => router.push('/serie')}
         style={[chip, { flex: 1, backgroundColor: t.invBg }]}>
         <IconFlameFilled size={22} color={t.invBlue} />
-        <Display size={26} color={t.invFg}>
-          {String(me.streak.count)}
-        </Display>
+        <AnimatedCount value={me.streak.count} color={t.invFg} />
       </Pressable>
       <Pressable accessibilityRole="button" accessibilityLabel={`${me.gems} gemmes, ouvrir la boutique`} onPress={() => router.push('/boutique')} style={{ flex: 1 }}>
         <Card radius={24} style={chip}>
           <IconDiamondFilled size={22} color={GEM} />
-          <Display size={26}>{String(me.gems)}</Display>
+          <AnimatedCount value={me.gems} />
         </Card>
       </Pressable>
       <Pressable
@@ -58,7 +89,7 @@ export function Counters() {
         style={{ flex: 1.4 }}>
         <Card radius={24} style={chip}>
           <IconBoltFilled size={22} color={BLUE} />
-          <Display size={26}>{me.energy.premium ? '∞' : String(me.energy.value)}</Display>
+          {me.energy.premium ? <Display size={26}>∞</Display> : <AnimatedCount value={me.energy.value} />}
           <Battery value={me.energy.value} max={me.energy.max} />
         </Card>
       </Pressable>

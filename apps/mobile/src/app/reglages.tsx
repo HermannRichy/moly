@@ -3,12 +3,13 @@ import { IconArrowLeft, IconMinus, IconPlus } from '@tabler/icons-react-native';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Alert, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Body, Card, CircleButton, Display, Heading, Label } from '@/components/ui';
 import { formatTime } from '@/lib/dates';
 import { buzz, playSound } from '@/lib/feedback';
+import { askReminderPermission } from '@/lib/reminders';
 import { useGame } from '@/store/Game';
 
 type Pace = 'express' | 'complet';
@@ -50,7 +51,7 @@ function Segmented<T extends string>({ options, value, onChange, label }: { opti
 }
 
 export default function Reglages() {
-  const { t, mode, setMode, sounds, setSounds, haptics, setHaptics } = useTheme();
+  const { t, mode, setMode, sounds, setSounds, haptics, setHaptics, reminders, setReminders } = useTheme();
   const { me, updateProfile, api } = useGame();
   const data = { pace: me?.pace ?? 'complet', reminderMinutes: me?.reminderMinutes ?? 450 };
   const update = (patch: { pace?: Pace; reminderMinutes?: number }) => {
@@ -114,6 +115,32 @@ export default function Reglages() {
           </View>
           {line}
           <View style={row}>
+            <View style={{ flex: 1 }}>
+              <Body size={16} weight="medium">
+                Rappels
+              </Body>
+              <Body size={13} color={t.muted}>
+                Rappel du jour, relance du soir, série en péril
+              </Body>
+            </View>
+            <Switch
+              accessibilityLabel="Rappels"
+              value={reminders}
+              onValueChange={async (on) => {
+                if (on && !(await askReminderPermission())) {
+                  Alert.alert('Notifications désactivées', 'Autorisez les notifications de MOLY dans les réglages du téléphone pour recevoir les rappels.', [
+                    { text: 'Plus tard', style: 'cancel' },
+                    { text: 'Ouvrir les réglages', onPress: () => Linking.openSettings().catch(() => {}) },
+                  ]);
+                  return;
+                }
+                setReminders(on);
+              }}
+              trackColor={{ true: BLUE, false: t.soft }}
+            />
+          </View>
+          {line}
+          <View style={[row, { opacity: reminders ? 1 : 0.45 }]}>
             <Body size={16} weight="medium" style={{ flex: 1 }}>
               Heure du rappel
             </Body>

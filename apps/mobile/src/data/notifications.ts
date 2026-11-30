@@ -1,8 +1,8 @@
 /**
- * Textes des notifications, par état. L'envoi sera branché au lot 3.
+ * Textes des notifications, par état (programmées par src/lib/reminders.ts).
  * `{serie}` est remplacé par le nombre de jours de la série en cours.
  */
-export type NotificationState = 'rappel' | 'relance' | 'serieEnDanger' | 'seriePerdue' | 'retour';
+export type NotificationState = 'rappel' | 'relance' | 'serieEnDanger' | 'serieDerniereMinute' | 'seriePerdue' | 'retour';
 
 export const notificationTexts: Record<NotificationState, { title: string; body: string }[]> = {
   rappel: [
@@ -17,6 +17,11 @@ export const notificationTexts: Record<NotificationState, { title: string; body:
   serieEnDanger: [
     { title: 'Votre série de {serie} jours est en péril', body: 'Une courte leçon avant minuit suffit à la préserver.' },
     { title: 'Ne laissez pas filer {serie} jours', body: 'Le petit Molière veille, mais il ne peut pas répondre à votre place.' },
+  ],
+  serieDerniereMinute: [
+    { title: 'Dernière heure pour vos {serie} jours', body: 'Une leçon de quelques minutes et la série est sauvée.' },
+    { title: 'Plus que 30 minutes', body: 'Votre série de {serie} jours s’arrête à minuit. Le petit Molière compte sur vous.' },
+    { title: 'Un quart d’heure, pas plus', body: 'Juste le temps d’une règle pour garder vos {serie} jours.' },
   ],
   seriePerdue: [
     { title: 'La série est rompue, pas votre élan', body: 'Reprenez dès aujourd’hui : un jour suffit pour repartir.' },

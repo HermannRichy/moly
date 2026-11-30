@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Body, Button, Card, CircleButton, Moliere, Display, Dots, Grain, Heading, Medal } from '@/components/ui';
 import { formatTime } from '@/lib/dates';
+import { askReminderPermission } from '@/lib/reminders';
 import { useGame } from '@/store/Game';
 
 type Pace = 'express' | 'complet';
@@ -26,7 +27,9 @@ export default function Onboarding() {
   const [minutes, setMinutes] = useState(me?.reminderMinutes ?? 450);
   const [pace, setPace] = useState<Pace>(me?.pace ?? 'complet');
 
-  const finish = () => {
+  const finish = async () => {
+    // L'autorisation des rappels est demandée une fois l'heure choisie.
+    await askReminderPermission();
     updateProfile({ onboarded: true, reminderMinutes: minutes, pace }).catch(() => {});
     router.replace('/accueil');
   };

@@ -2,11 +2,11 @@ import { IconDiamondFilled, IconFlameFilled } from '@tabler/icons-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
-import Animated, { BounceIn, Easing, FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming, ZoomIn } from 'react-native-reanimated';
+import Animated, { BounceIn, Easing, FadeIn, FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GEM } from '@/components/game';
-import { Body, Button, Moliere, Display, Heading, ProgressBar, Stage, Tile } from '@/components/ui';
+import { Body, Button, Display, Grain, Heading, Moliere, ProgressBar, Stage, Tile } from '@/components/ui';
 import { playSound } from '@/lib/feedback';
 import type { Outcome } from '@/lib/v2';
 import { useGame } from '@/store/Game';
@@ -35,9 +35,15 @@ export default function Resultat() {
   const failedChallenge = outcome.kind === 'challenge' && outcome.passed === false;
 
   const [shownXp, setShownXp] = useState(0);
+  const [levelUp, setLevelUp] = useState(false);
   useEffect(() => {
     playSound(failedChallenge ? 'defiRate' : outcome.kind === 'challenge' ? 'defi' : 'fin');
-    const levelTimer = outcome.newLevel ? setTimeout(() => playSound('niveau'), 1100) : undefined;
+    const levelTimer = outcome.newLevel
+      ? setTimeout(() => {
+          setLevelUp(true);
+          playSound('niveau');
+        }, 1100)
+      : undefined;
     let i = 0;
     const counter = setInterval(() => {
       i += 1;
@@ -129,6 +135,31 @@ export default function Resultat() {
           <Button label="Refaire la leçon" kind="ghost" onPress={() => router.replace({ pathname: '/lecon/[id]', params: { id: params.lesson } })} />
         ) : null}
       </ScrollView>
+      {levelUp && outcome.newLevel ? (
+        <Animated.View
+          entering={FadeIn.duration(260)}
+          accessibilityViewIsModal
+          accessibilityLiveRegion="assertive"
+          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24, paddingBottom: insets.bottom + 16, gap: 10 }}>
+          <Grain />
+          {CONFETTI.map((c, i) => (
+            <Confetto key={`n${i}`} index={i} {...c} />
+          ))}
+          <Animated.View entering={ZoomIn.delay(120).springify()}>
+            <Moliere halo size={200} mood="cheer" />
+          </Animated.View>
+          <Text style={{ marginTop: 18, fontFamily: fonts.semibold, fontSize: 14, letterSpacing: 1.5, textTransform: 'uppercase', color: 'rgba(255,255,255,0.85)' }}>Niveau supérieur</Text>
+          <Animated.View entering={FadeInDown.delay(260).duration(380)} style={{ alignItems: 'center' }}>
+            <Display size={72} color="#FFFFFF">{`Niveau ${outcome.newLevel.level}`}</Display>
+            <Display size={34} color="#FFFFFF">
+              {outcome.newLevel.title}
+            </Display>
+          </Animated.View>
+          <View style={{ alignSelf: 'stretch', marginTop: 28 }}>
+            <Button label="Continuer" kind="white" onPress={() => setLevelUp(false)} />
+          </View>
+        </Animated.View>
+      ) : null}
     </View>
   );
 }

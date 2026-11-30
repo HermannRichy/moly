@@ -1,6 +1,10 @@
 import { useAuth, useUser } from '@clerk/expo';
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 
+import { AppState } from 'react-native';
+
+import { syncReminders } from '@/lib/reminders';
+import { useTheme } from '@/theme/ThemeProvider';
 import { type Act, ApiError, type Expression, type Me, request, type Reward, type Scene } from '@/lib/v2';
 
 type ProfilePatch = Partial<Pick<Me, 'name' | 'timezone' | 'onboarded' | 'reminderMinutes' | 'pace'>>;
@@ -94,6 +98,22 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setLoaded(false);
     void refresh();
   }, [isLoaded, isSignedIn, refresh]);
+
+  // Rappels : reprogrammés quand la leçon du jour, la série, l'heure ou le réglage changent, et à chaque retour dans l'app.
+  const { reminders } = useTheme();
+  const doneToday = me?.streak.doneToday;
+  const streakCount = me?.streak.count;
+  const reminderMinutes = me?.reminderMinutes;
+  const onboarded = me?.onboarded;
+  useEffect(() => {
+    if (doneToday === undefined || streakCount === undefined || reminderMinutes === undefined || !onboarded) return;
+    const sync = () => void syncReminders({ enabled: reminders, now: new Date(), reminderMinutes, doneToday, streak: streakCount });
+    sync();
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') sync();
+    });
+    return () => sub.remove();
+  }, [reminders, doneToday, streakCount, reminderMinutes, onboarded]);
 
   const value = useMemo<GameContextValue>(() => {
     const currentScene = acts.flatMap((a) => a.scenes).find((s) => s.state === 'current') ?? null;
