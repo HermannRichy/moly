@@ -1,0 +1,285 @@
+import type { Lesson } from '../types.js';
+import { c, j, lesson, q, r, row, t } from './helpers.js';
+
+export const acte4: Lesson[] = [
+  lesson({
+    id: 'futur-simple',
+    hook: ['Une promesse écrite', '« Je vous enverrai le devis demain. »', 'Le futur se construit sur l’infinitif. Encore faut-il garder ce qu’on entend mal.'],
+    rule: 'Le futur simple se forme sur l’**infinitif** auquel on ajoute **-ai, -as, -a, -ons, -ez, -ont** : parler → je parler**ai**, finir → nous finir**ons**. Pour les verbes en **-re**, on enlève le **e** final : prendre → je prendr**ai**.',
+    why: 'Le **e** des verbes en -er s’entend à peine : « je jouerai » se prononce presque « je jourai ». On l’oublie donc à l’écrit, surtout après une voyelle : je cr**ée**rai, je rem**er**cierai, il continu**e**ra.',
+    table: {
+      title: 'Conjuguer « parler » au futur',
+      rows: [row('je', 'parler', 'ai'), row('tu', 'parler', 'as'), row('il, elle', 'parler', 'a'), row('nous', 'parler', 'ons'), row('vous', 'parler', 'ez'), row('ils, elles', 'parler', 'ont')],
+    },
+    examples: [
+      ['Nous vous **remercierons** de votre patience.', 'Infinitif « remercier » + ons : le **e** se garde.', true],
+      ['Il **continuera** demain.', 'Le **e** de « continuer » ne s’entend pas, mais il s’écrit.', true],
+      ['Ils **prendront** le train.', 'Prendre → prendr- : le e final tombe.', true],
+      ['Je vous apprécirai toujours.', 'Faute : **apprécierai**, l’infinitif reste entier.', false],
+    ],
+    pitfalls: [
+      'Les verbes en **-ier, -uer, -ouer, -éer** gardent leur e muet : je publi**e**rai, il jou**e**ra, nous cré**e**rons.',
+      'Les verbes en **-yer** changent y en i : je paierai, il nettoiera (sauf envoyer, irrégulier).',
+      'Les verbes en -eler et -eter suivent leur présent : j’appe**ll**erai, j’ach**è**terai.',
+    ],
+    tip: 'Écrivez d’abord l’infinitif en entier, puis ajoutez la terminaison du verbe **avoir** : -ai, -as, -a, -ons, -ez, -ont.',
+    deeper: ['Un futur né de l’infinitif et d’« avoir »', 'Étymologie', 'Le futur français vient d’une tournure latine populaire : **cantare habeo**, « j’ai à chanter ». L’infinitif et le verbe avoir ont fini par se souder : chanter + ai = chanterai. C’est pour cela que les terminaisons du futur ressemblent tant au présent d’avoir.'],
+    ex: [
+      j('Courriel', 'Nous vous ___ dès réception du dossier.', 'contacter', 'futur simple', 'nous', 'contacterons', 'Infinitif « contacter » + **-ons**.'),
+      j('Remerciements', 'Je vous ___ de votre réponse rapide.', 'remercier', 'futur simple', 'je', 'remercierai', 'Le **e** de l’infinitif se garde même s’il ne s’entend pas.'),
+      q('Planning', 'Le projet ___ la semaine prochaine.', ['continuera', 'continura', 'continueras', 'continurat'], 'continuera', 'Continuer + a : **continuera**.'),
+      t('Annonce', 'La boutique ___ (créer) un nouvel espace.', 'créer, au futur', 'créera', 'Créer + a : deux **e** se suivent, **créera**.'),
+      c('Lettre', 'Nous étudirons votre demande et nous vous répondrons vite.', 'Nous étudierons votre demande et nous vous répondrons vite.', 'Étudier + ons : **étudierons**, avec le e de l’infinitif.'),
+      r('Courriel', 'On vous rappelle dès qu’on a du nouveau.', ['rappellerons', 'nous', 'disposerons'], ['on'], 'Nous vous rappellerons dès que nous disposerons d’éléments nouveaux.', 'Après « dès que », la suite se met au futur. « Nous » est préférable à « on » dans un courriel professionnel.'),
+    ],
+  }),
+
+  lesson({
+    id: 'futur-irreguliers',
+    hook: ['Les rebelles du futur', '« J’irai, je ferai, je verrai. »', 'Quelques verbes très fréquents ne partent pas de leur infinitif. Les terminaisons, elles, ne changent jamais.'],
+    rule: 'Certains verbes ont un **radical irrégulier** au futur : **être** (je **ser**ai), **avoir** (j’**aur**ai), **aller** (j’**ir**ai), **faire** (je **fer**ai), **venir** (je **viendr**ai), **voir** (je **verr**ai), **pouvoir** (je **pourr**ai), **vouloir** (je **voudr**ai), **savoir** (je **saur**ai), **devoir** (je **devr**ai), **envoyer** (j’**enverr**ai).',
+    why: 'Ces verbes sont parmi les plus employés. Les terminaisons restent régulières (-ai, -as, -a…), seul le radical change. Le piège : le nombre de **r**, double pour voir, pouvoir, mourir, courir, envoyer et acquérir.',
+    table: {
+      title: 'Les radicaux à connaître',
+      rows: [row('voir', 'je ve', 'rrai', 'deux r'), row('pouvoir', 'je pou', 'rrai', 'deux r'), row('courir', 'je cou', 'rrai', 'deux r'), row('envoyer', 'j’enve', 'rrai', 'deux r'), row('savoir', 'je sau', 'rai', 'un r'), row('venir', 'je vien', 'drai')],
+    },
+    examples: [
+      ['Nous **verrons** cela demain.', 'Voir → verr- : deux r.', true],
+      ['Je vous **enverrai** le lien.', 'Envoyer → enverr-.', true],
+      ['Ils **sauront** répondre.', 'Savoir → saur- : un seul r.', true],
+      ['Je vous envoierai le contrat.', 'Faute : **enverrai**.', false],
+    ],
+    pitfalls: [
+      '**Courir** et **mourir** doublent le r : je courrai, il mourra.',
+      '**Cueillir** fait je **cueillerai**, comme un verbe en -er.',
+      '**Acquérir** fait j’**acquerrai** : deux r et pas d’accent.',
+    ],
+    tip: 'Prononcez nettement : on entend deux r dans « je pour-rai » (pouvoir) mais un seul dans « je pou-rai »… qui n’existe pas. Le double r prolonge le son.',
+    deeper: ['« Je courrai » ou « je courirai » ?', 'Usage', 'Les enfants disent souvent « je courirai » ou « il mourira », en appliquant la règle générale. C’est logique, mais fautif : ces verbes ont perdu le i de l’infinitif dès l’ancien français. La règle « infinitif + terminaison » souffre ainsi une douzaine d’exceptions à connaître.'],
+    ex: [
+      j('Courriel', 'Je vous ___ le contrat signé lundi.', 'envoyer', 'futur simple', 'je', 'enverrai', 'Envoyer a un radical irrégulier : **enverr-**.'),
+      j('Planning', 'Nous ___ le résultat vendredi.', 'savoir', 'futur simple', 'nous', 'saurons', 'Savoir → **saur-**, un seul r.'),
+      q('Message', 'Tu ___ me rappeler ce soir ?', ['pourras', 'pouras', 'pouvras', 'pourrait'], 'pourras', 'Pouvoir → **pourr-**, deux r.'),
+      t('Invitation', 'Vous ___ (venir) avec votre conjoint ?', 'venir, au futur', 'viendrez', 'Venir → **viendr-**.'),
+      c('Note', 'Nous voirons la question demain et ils fairont le point.', 'Nous verrons la question demain et ils feront le point.', 'Voir → **verr-** ; faire → **fer-**.'),
+      r('Courriel', 'Je ferai le truc et je vous l’envoie après.', ['effectuerai', 'tâche', 'enverrai'], ['truc', 'envoie'], 'J’effectuerai la tâche et vous l’enverrai ensuite.', '« Truc » est familier. Les deux verbes se mettent au futur : **effectuerai**, **enverrai**.'),
+    ],
+  }),
+
+  lesson({
+    id: 'futur-anterieur',
+    hook: ['Avant le futur', '« Quand vous aurez signé, nous lancerons le projet. »', 'Deux actions à venir : le futur antérieur indique celle qui sera terminée la première.'],
+    rule: 'Le futur antérieur se forme avec l’auxiliaire **avoir** ou **être au futur simple**, suivi du **participe passé** : j’**aurai** fini, elle **sera** partie. Il exprime une action future **achevée avant** une autre action future.',
+    why: 'Après **quand, dès que, lorsque, une fois que, après que**, on a tendance à employer le présent ou le futur simple. Or si l’action est terminée avant l’autre, c’est le futur antérieur qui s’impose.',
+    table: {
+      title: 'Terminer et arriver au futur antérieur',
+      rows: [row('j’', 'aurai ', 'terminé'), row('tu', 'auras ', 'terminé'), row('nous', 'aurons ', 'terminé'), row('je', 'serai ', 'arrivé(e)'), row('vous', 'serez ', 'arrivé(e)s'), row('elles', 'seront ', 'arrivées')],
+    },
+    examples: [
+      ['Dès que j’**aurai reçu** votre accord, je commencerai.', 'Recevoir l’accord vient d’abord.', true],
+      ['Elle **sera partie** avant midi.', 'Action achevée à un moment futur.', true],
+      ['Il **aura** sans doute **oublié**.', 'Le futur antérieur peut aussi exprimer une supposition sur le passé.', true],
+      ['Quand vous finirez le rapport, envoyez-le-moi.', 'Mieux : « quand vous **aurez fini** », l’action doit être terminée.', false],
+    ],
+    pitfalls: [
+      'Les accords du participe suivent les règles habituelles : elles **seront** arrivé**es**, les lettres que j’**aurai** écrit**es**.',
+      'Le futur antérieur exprime aussi une **probabilité** : « Il n’est pas là ? Il **aura** raté son train. »',
+      'Ne confondez pas **j’aurai** (futur) et **j’aurais** (conditionnel).',
+    ],
+    tip: 'Si vous pouvez dire **« une fois que ce sera fait »**, l’action est achevée : futur antérieur.',
+    deeper: ['Le futur antérieur de supposition', 'Valeurs des temps', '« Je ne trouve pas mes clés ; je les **aurai laissées** au bureau. » Ici, l’action est passée, mais le futur antérieur exprime une hypothèse, une explication probable. Cette valeur, très élégante, est fréquente à l’écrit soutenu et dans la conversation soignée.'],
+    ex: [
+      j('Courriel', 'Dès que nous ___ votre paiement, nous expédierons la commande.', 'recevoir', 'futur antérieur', 'nous', 'aurons reçu', 'Le paiement sera reçu avant l’expédition : futur antérieur.'),
+      j('Planning', 'À 18 heures, ils ___ déjà.', 'partir', 'futur antérieur', 'ils', 'seront partis', 'Partir prend être : **seront partis**.'),
+      q('Message', 'Quand tu ___ fini, appelle-moi.', ['auras', 'aurais', 'as', 'avais'], 'auras', 'Action terminée avant l’appel : futur antérieur, **auras fini**.'),
+      t('Hypothèse', 'Il est en retard : il ___ (manquer) son bus.', 'manquer, futur antérieur', 'aura manqué', 'Supposition sur un fait passé : futur antérieur.'),
+      c('Consigne', 'Une fois que vous lirez le contrat, vous le signerez.', 'Une fois que vous aurez lu le contrat, vous le signerez.', 'La lecture doit être achevée avant la signature : **aurez lu**.'),
+      r('Courriel', 'Quand j’ai vos papiers, je fais le dossier.', ['aurai reçu', 'documents', 'constituerai'], ['papiers', 'fais'], 'Lorsque j’aurai reçu vos documents, je constituerai le dossier.', 'L’action achevée en premier se met au futur antérieur, la suivante au futur simple.'),
+    ],
+  }),
+
+  lesson({
+    id: 'conditionnel-present',
+    hook: ['L’art de la nuance', '« J’aimerais vous rencontrer. »', 'Le conditionnel adoucit, suppose, imagine. Il emprunte son radical au futur et ses terminaisons à l’imparfait.'],
+    rule: 'Le conditionnel présent se forme sur le **radical du futur** auquel on ajoute les **terminaisons de l’imparfait** : **-ais, -ais, -ait, -ions, -iez, -aient**. Je parler**ais**, nous pourr**ions**, ils voudr**aient**. Il exprime une hypothèse, un souhait, une demande polie ou une information non confirmée.',
+    why: 'Puisqu’il part du futur, il garde ses pièges : le **e** muet (je remercierais) et les radicaux irréguliers (je verrais, j’irais). Et il ne faut pas oublier le **r** : « nous pourrions » et non « nous pouvions ».',
+    table: {
+      title: 'Conjuguer « aimer » au conditionnel',
+      rows: [row('je', 'aimer', 'ais'), row('tu', 'aimer', 'ais'), row('il, elle', 'aimer', 'ait'), row('nous', 'aimer', 'ions'), row('vous', 'aimer', 'iez'), row('ils, elles', 'aimer', 'aient')],
+    },
+    examples: [
+      ['Je **souhaiterais** un rendez-vous.', 'Demande polie.', true],
+      ['Selon la presse, le ministre **démissionnerait**.', 'Information non confirmée.', true],
+      ['À ta place, je **partirais**.', 'Hypothèse.', true],
+      ['Je souhaiterai un rendez-vous, si possible.', 'Faute : demande polie, donc **souhaiterais**, avec un s. « Souhaiterai » est un futur.', false],
+    ],
+    pitfalls: [
+      'Imparfait et conditionnel se ressemblent : nous pouvions (imparfait) / nous pou**rr**ions (conditionnel).',
+      'Les radicaux irréguliers du futur se retrouvent : j’**ir**ais, je **ser**ais, je **ver**rais.',
+      'Le conditionnel « journalistique » sert à rapporter une information sans la garantir.',
+    ],
+    tip: 'Partez du futur (je **pourrai**) et ajoutez la terminaison de l’imparfait : je **pourrais**.',
+    deeper: ['Un mode ou un temps ?', 'Débat grammatical', 'On l’a longtemps appelé « mode conditionnel ». Beaucoup de grammairiens le rangent aujourd’hui parmi les temps de l’indicatif, comme un « futur du passé » : « Il dit qu’il **viendra** » devient « Il a dit qu’il **viendrait** ». Les deux analyses coexistent dans les manuels.'],
+    ex: [
+      j('Courriel', 'Nous ___ vous rencontrer la semaine prochaine.', 'souhaiter', 'conditionnel présent', 'nous', 'souhaiterions', 'Radical du futur « souhaiter- » + **-ions**.'),
+      j('Demande', '___-vous m’indiquer le chemin ?', 'pouvoir', 'conditionnel présent', 'vous', 'Pourriez', 'Pouvoir → **pourr-** + **-iez**.'),
+      q('Presse', 'Selon nos informations, l’entreprise ___ une usine.', ['fermerait', 'fermera', 'fermait', 'fermer'], 'fermerait', 'Information non confirmée : conditionnel.'),
+      t('Conseil', 'À votre place, je ___ (prendre) le temps de réfléchir.', 'prendre, au conditionnel', 'prendrais', 'Radical « prendr- » + **-ais**.'),
+      c('Message', 'Nous pouvions nous voir demain si tu voulais.', 'Nous pourrions nous voir demain si tu voulais.', 'Proposition hypothétique : conditionnel **pourrions**, avec deux r.'),
+      r('Courriel', 'Je veux un rendez-vous et vous pouvez me rappeler.', ['souhaiterais', 'pourriez', 'obtenir'], ['veux', 'pouvez'], 'Je souhaiterais obtenir un rendez-vous ; pourriez-vous me rappeler ?', 'Le conditionnel adoucit la demande : **souhaiterais**, **pourriez-vous**.'),
+    ],
+  }),
+
+  lesson({
+    id: 'rai-ou-rais',
+    hook: ['La lettre qui change tout', '« Je vous appellerai » ou « je vous appellerais » ?', 'Une promesse ou une possibilité. Un **s** suffit à faire la différence.'],
+    rule: 'À la 1re personne du singulier, le **futur** se termine par **-rai** (je viendrai) et le **conditionnel** par **-rais** (je viendrais). Le futur annonce une **certitude** ; le conditionnel, une **éventualité**, un souhait ou une politesse.',
+    why: 'La prononciation est presque identique (« ré » ou « rè »), et beaucoup ne font plus la différence à l’oral. À l’écrit, le choix change le sens : « je viendrai » engage, « je viendrais » pose une condition.',
+    examples: [
+      ['Demain, je **serai** à l’heure.', 'Certitude : futur.', true],
+      ['Si j’avais le temps, je **viendrais**.', 'Hypothèse : conditionnel.', true],
+      ['J’**aimerais** vous parler.', 'Souhait poli : conditionnel.', true],
+      ['Je vous enverrais le document demain, promis.', 'Faute : c’est une promesse, **enverrai**.', false],
+    ],
+    pitfalls: [
+      'Après **si** + imparfait, la principale est au conditionnel : si je pouvais, je **partirais**.',
+      'Les formules de politesse sont au conditionnel : je **voudrais**, j’**aimerais**, je **souhaiterais**.',
+      'Avec **quand** ou **dès que**, on emploie le futur : quand je **serai** prêt.',
+    ],
+    tip: 'Passez à **« nous »** : « nous viendrons » (futur) ou « nous viendrions » (conditionnel). Celui qui a du sens vous donne la terminaison.',
+    deeper: ['Pourquoi « nous » révèle tout', 'Méthode', 'À la 1re personne du pluriel, futur et conditionnel s’entendent clairement : « nous serons » / « nous serions ». En transposant mentalement la phrase, on retrouve le temps voulu et donc la terminaison du singulier.'],
+    ex: [
+      q('Courriel', 'Je vous ___ le compte rendu dès demain matin.', ['enverrai', 'enverrais', 'envoyerai', 'envoyais'], 'enverrai', 'Promesse ferme : futur, **-rai**.'),
+      q('Message', 'Si j’étais toi, je ___ cette offre.', ['refuserais', 'refuserai', 'refusais', 'refuserait'], 'refuserais', 'Hypothèse après « si » + imparfait : conditionnel.'),
+      t('Lettre', 'J’___ (aimer) obtenir davantage de précisions.', 'aimer, futur ou conditionnel', 'aimerais', 'Souhait poli : conditionnel, **aimerais**.'),
+      t('Planning', 'Quand j’aurai fini, je ___ (passer) te voir.', 'passer, futur ou conditionnel', 'passerai', 'Avec « quand », action certaine : futur.'),
+      c('Courriel', 'Comme convenu, je serais au bureau demain et je vous appellerais à 9 heures.', 'Comme convenu, je serai au bureau demain et je vous appellerai à 9 heures.', 'Le rendez-vous est convenu, c’est certain : futur, **serai** et **appellerai**.'),
+      r('Courriel', 'Je veux bien un devis, je vous paie après.', ['souhaiterais', 'devis', 'réglerai'], ['veux', 'paie'], 'Je souhaiterais recevoir un devis, que je réglerai à réception.', 'Demande polie au conditionnel (**souhaiterais**), engagement ferme au futur (**réglerai**).'),
+    ],
+  }),
+
+  lesson({
+    id: 'si-imparfait',
+    hook: ['La faute la plus célèbre', '« Si j’aurais su, j’aurais pas venu. »', 'Popularisée par un film, cette phrase réunit deux erreurs. La première est la plus répandue.'],
+    rule: 'Après **si** exprimant une condition, on n’emploie **jamais le conditionnel**. Trois schémas : **si + présent → futur** (si tu viens, je serai content) ; **si + imparfait → conditionnel présent** (si tu venais, je serais content) ; **si + plus-que-parfait → conditionnel passé** (si tu étais venu, j’aurais été content).',
+    why: 'Le conditionnel exprime déjà l’hypothèse : il est donc redondant après « si », qui pose lui-même la condition. Le conditionnel va dans l’autre partie de la phrase, celle qui exprime la conséquence.',
+    table: {
+      title: 'Les trois schémas',
+      rows: [row('si + présent', '→ ', 'futur', 'si tu veux, je viendrai'), row('si + imparfait', '→ ', 'conditionnel présent', 'si tu voulais, je viendrais'), row('si + plus-que-parfait', '→ ', 'conditionnel passé', 'si tu avais voulu, je serais venu')],
+    },
+    examples: [
+      ['Si j’**avais** le temps, je **lirais** davantage.', 'Imparfait après si, conditionnel dans la conséquence.', true],
+      ['Si vous **acceptez**, nous **signerons** demain.', 'Présent après si, futur ensuite.', true],
+      ['Si j’**avais su**, je **serais venu**.', 'Plus-que-parfait, puis conditionnel passé.', true],
+      ['Si je serais riche, je voyagerais.', 'Faute : **si j’étais riche**.', false],
+    ],
+    pitfalls: [
+      'Le conditionnel après **si** est possible quand « si » signifie **« est-ce que »** : je me demande s’il **viendrait**.',
+      '**Au cas où** et **dans le cas où** sont suivis du conditionnel : au cas où il **pleuvrait**.',
+      '**Même si** suit la règle de « si » : même si tu **insistais**.',
+    ],
+    tip: 'Retenez la formule : **« Les si n’aiment pas les -rais. »**',
+    deeper: ['Le « si » interrogatif', 'Grammaire', 'Dans « Dis-moi **si** tu viendrais », « si » n’introduit pas une condition mais une question indirecte (« viendrais-tu ? »). Le conditionnel y est alors correct. Le test : remplacez « si » par « est-ce que » ; si la phrase garde son sens, le conditionnel est permis.'],
+    ex: [
+      q('Message', 'Si tu ___ libre, nous irions au cinéma.', ['étais', 'serais', 'es', 'seras'], 'étais', 'Si + imparfait → conditionnel présent ensuite.'),
+      q('Courriel', 'Si vous ___ notre offre, nous signerons lundi.', ['acceptez', 'accepteriez', 'accepterez', 'acceptiez'], 'acceptez', 'Si + présent → futur dans la conséquence.'),
+      j('Regret', 'Si nous ___ plus tôt, nous aurions eu des places.', 'réserver', 'plus-que-parfait', 'nous', 'avions réservé', 'Si + plus-que-parfait → conditionnel passé ensuite.'),
+      t('Conseil', 'S’il ___ (faire) beau demain, nous déjeunerons dehors.', 'faire, après si', 'fait', 'Si + présent → futur.'),
+      c('Discours', 'Si j’aurais su, je serais venu plus tôt.', 'Si j’avais su, je serais venu plus tôt.', 'Après « si », jamais de conditionnel : **si j’avais su**.'),
+      r('Courriel', 'Si vous seriez dispo, on pourrait se voir.', ['si', 'étiez', 'disponible', 'pourrions'], ['seriez', 'dispo', 'on'], 'Si vous étiez disponible, nous pourrions nous rencontrer.', 'Après « si », l’imparfait **étiez** ; le conditionnel **pourrions** va dans la conséquence.'),
+    ],
+  }),
+
+  lesson({
+    id: 'conditionnel-passe',
+    hook: ['Le temps des regrets', '« J’aurais dû vous prévenir. »', 'Le conditionnel passé parle de ce qui aurait pu être, et ne s’est pas produit.'],
+    rule: 'Le conditionnel passé se forme avec l’auxiliaire **avoir** ou **être au conditionnel présent**, suivi du **participe passé** : j’**aurais** aimé, elle **serait** venue. Il exprime un **regret**, un **reproche**, une hypothèse passée non réalisée, ou un fait passé non confirmé.',
+    why: 'Il se confond souvent avec le futur antérieur (j’aurai fini / j’aurais fini) et appelle, après « si », le plus-que-parfait et non lui-même.',
+    table: {
+      title: 'Devoir et venir au conditionnel passé',
+      rows: [row('j’', 'aurais ', 'dû'), row('tu', 'aurais ', 'dû'), row('nous', 'aurions ', 'dû'), row('je', 'serais ', 'venu(e)'), row('vous', 'seriez ', 'venu(e)s'), row('ils', 'seraient ', 'venus')],
+    },
+    examples: [
+      ['Nous **aurions préféré** être informés.', 'Reproche poli.', true],
+      ['Si tu m’avais appelé, je **serais venu**.', 'Hypothèse passée non réalisée.', true],
+      ['L’incendie **aurait fait** deux blessés.', 'Fait passé non confirmé.', true],
+      ['J’aurai aimé vous voir hier.', 'Faute : regret, donc conditionnel **aurais**.', false],
+    ],
+    pitfalls: [
+      'Ne confondez pas **j’aurai** fini (futur antérieur) et **j’aurais** fini (conditionnel passé).',
+      'Après **si**, l’hypothèse passée se met au plus-que-parfait, jamais au conditionnel passé.',
+      'Les accords du participe suivent les règles habituelles : elles **seraient** venu**es**.',
+    ],
+    tip: 'Si vous pouvez ajouter **« mais ce n’est pas arrivé »**, c’est le conditionnel passé : avec un **s**.',
+    deeper: ['Le conditionnel passé deuxième forme', 'Littérature', '« Qui **eût cru** qu’il réussirait ? » : la forme **eût cru** est un plus-que-parfait du subjonctif employé avec la valeur d’un conditionnel passé. On l’appelle **conditionnel passé deuxième forme**. Elle est propre à la langue littéraire et ne s’emploie plus dans la langue courante.'],
+    ex: [
+      j('Regret', 'J’___ vous prévenir plus tôt.', 'devoir', 'conditionnel passé', 'je', 'aurais dû', 'Regret : conditionnel passé, avec **s**.'),
+      j('Hypothèse', 'Sans ce retard, nous ___ à l’heure.', 'arriver', 'conditionnel passé', 'nous', 'serions arrivés', 'Arriver prend être : **serions arrivés**.'),
+      q('Presse', 'Selon des témoins, le conducteur ___ le feu rouge.', ['aurait grillé', 'aura grillé', 'avait grillé', 'aurai grillé'], 'aurait grillé', 'Fait passé non confirmé : conditionnel passé.'),
+      t('Reproche', 'Vous ___ (pouvoir) m’avertir !', 'pouvoir, au conditionnel passé', 'auriez pu', 'Reproche : **auriez pu**.'),
+      c('Message', 'Si j’aurais su, j’aurai pris un taxi.', 'Si j’avais su, j’aurais pris un taxi.', 'Après « si », plus-que-parfait (**avais su**) ; dans la conséquence, conditionnel passé (**aurais pris**).'),
+      r('Courriel', 'Vous auriez pu me dire que la réunion était annulée.', ['aurions apprécié', 'informés', 'annulation'], ['dire'], 'Nous aurions apprécié être informés de l’annulation de la réunion.', 'Le conditionnel passé **aurions apprécié** formule un reproche courtois, moins direct que « vous auriez pu ».'),
+    ],
+  }),
+
+  lesson({
+    id: 'concordance-temps',
+    hook: ['Un discours rapporté', '« Il a dit qu’il viendra demain. »', 'Le verbe principal est au passé : le reste de la phrase doit suivre.'],
+    rule: 'Quand le verbe principal est **au passé**, les verbes de la subordonnée se décalent : le **présent devient imparfait**, le **passé composé devient plus-que-parfait**, le **futur devient conditionnel présent**. « Il dit qu’il **viendra** » → « Il a dit qu’il **viendrait** ».',
+    why: 'Cette règle garde une chronologie cohérente. Le futur exprime un avenir vu depuis aujourd’hui ; le conditionnel, un avenir vu depuis un moment passé. Sans concordance, le lecteur ne sait plus d’où l’on parle.',
+    table: {
+      title: 'Ce qui change après un verbe au passé',
+      rows: [row('il viendra', '→ ', 'il viendrait', 'futur → conditionnel'), row('il vient', '→ ', 'il venait', 'présent → imparfait'), row('il est venu', '→ ', 'il était venu', 'passé composé → plus-que-parfait'), row('demain', '→ ', 'le lendemain'), row('hier', '→ ', 'la veille'), row('aujourd’hui', '→ ', 'ce jour-là')],
+    },
+    examples: [
+      ['Elle m’a assuré qu’elle **serait** présente.', 'Futur dans le passé : conditionnel.', true],
+      ['Je pensais qu’il **était** malade.', 'Simultanéité dans le passé : imparfait.', true],
+      ['Il a annoncé qu’il **avait démissionné** la veille.', 'Antériorité : plus-que-parfait.', true],
+      ['Il m’a promis qu’il m’appellera.', 'Faute : **appellerait**.', false],
+    ],
+    pitfalls: [
+      'Une vérité générale peut rester au présent : il a rappelé que la Terre **tourne** autour du Soleil.',
+      'Les repères de temps changent aussi : **demain** devient **le lendemain**, **hier** **la veille**.',
+      'Si le fait est encore valable au moment où l’on parle, le présent est toléré : il m’a dit qu’il **habite** à Lyon.',
+    ],
+    tip: 'Imaginez une flèche qui recule : tous les verbes reculent d’un cran dans le passé.',
+    deeper: ['La concordance au subjonctif', 'Langue soutenue', 'En langue classique, la concordance touchait aussi le subjonctif : « Je voulais qu’il **vînt** » (imparfait du subjonctif). Aujourd’hui, on dit « je voulais qu’il **vienne** », au subjonctif présent. La concordance classique ne survit qu’en littérature, surtout à la 3e personne.'],
+    ex: [
+      q('Compte rendu', 'Le directeur a annoncé que l’usine ___ en mars.', ['ouvrirait', 'ouvrira', 'ouvre', 'ouvrit'], 'ouvrirait', 'Futur vu depuis le passé : conditionnel.'),
+      j('Discours rapporté', 'Elle m’a dit qu’elle ___ fatiguée.', 'être', 'imparfait', 'elle', 'était', 'Présent dans le passé : imparfait.'),
+      q('Message', 'Il m’a écrit qu’il ___ le colis la veille.', ['avait reçu', 'a reçu', 'recevra', 'reçoit'], 'avait reçu', 'Action antérieure dans le passé : plus-que-parfait.'),
+      t('Lettre', 'Je savais que vous ___ (accepter) notre offre.', 'accepter, futur dans le passé', 'accepteriez', 'Futur dans le passé : conditionnel, **accepteriez**.'),
+      c('Compte rendu', 'Le client a confirmé qu’il signera le contrat demain.', 'Le client a confirmé qu’il signerait le contrat le lendemain.', 'Futur → conditionnel ; « demain » → **le lendemain**.'),
+      r('Rapport', 'Il a dit qu’il va finir le projet demain.', ['indiqué', 'achèverait', 'lendemain'], ['va finir', 'demain'], 'Il a indiqué qu’il achèverait le projet le lendemain.', 'Le futur proche devient conditionnel (**achèverait**) et « demain » devient **le lendemain**.'),
+    ],
+  }),
+
+  lesson({
+    id: 'conditionnel-politesse',
+    minutes: 4,
+    hook: ['La même demande, deux effets', '« Je veux un rendez-vous » / « Je souhaiterais un rendez-vous ».', 'Le contenu est identique. Le conditionnel change le ton et l’accueil que l’on réserve à votre demande.'],
+    rule: 'Le **conditionnel de politesse** atténue une demande, un souhait ou un conseil. On l’emploie avec **vouloir, pouvoir, souhaiter, aimer, être** et **avoir** : je **voudrais**, **pourriez**-vous, nous **souhaiterions**, **auriez**-vous…',
+    why: 'Le présent de l’indicatif paraît brusque, surtout à l’écrit, où le ton de la voix ne vient pas adoucir le propos. Le conditionnel crée une distance polie : la demande devient une possibilité, laissée à l’appréciation du destinataire.',
+    examples: [
+      ['**Pourriez**-vous me transmettre le devis ?', 'Demande adoucie.', true],
+      ['Nous **souhaiterions** connaître vos disponibilités.', 'Formule soutenue.', true],
+      ['**Auriez**-vous l’amabilité de me rappeler ?', 'Très courtois.', true],
+      ['Je voudrai un renseignement.', 'Faute : **voudrais**, avec un s. « Je voudrai » est un futur.', false],
+    ],
+    pitfalls: [
+      'Ne mettez pas de **s** au futur ni n’en oubliez au conditionnel : je voudr**ais** (politesse), je voudr**ai** (futur).',
+      'Évitez l’empilement : « je voudrais vous demander si vous pourriez » alourdit ; « pourriez-vous » suffit.',
+      'Le conditionnel convient aussi pour conseiller : vous **devriez** relire ce passage.',
+    ],
+    tip: 'Pour toute demande écrite, remplacez **« je veux »** par **« je souhaiterais »** et **« vous pouvez »** par **« pourriez-vous »**.',
+    deeper: ['L’imparfait, l’autre politesse', 'Usage', 'L’**imparfait** atténue aussi : « Je **voulais** vous demander… », « Je **venais** prendre de vos nouvelles. » Il situe la demande dans un passé tout proche, comme si elle avait déjà été formulée. Le conditionnel reste plus fréquent à l’écrit.'],
+    ex: [
+      q('Courriel', '___-vous m’indiquer vos disponibilités ?', ['Pourriez', 'Pouvez', 'Pourrez', 'Pouviez'], 'Pourriez', 'Demande polie : conditionnel.'),
+      j('Lettre', 'Nous ___ obtenir un devis détaillé.', 'souhaiter', 'conditionnel présent', 'nous', 'souhaiterions', 'Conditionnel de politesse : **souhaiterions**.'),
+      t('Accueil', 'Je ___ (vouloir) parler au responsable, s’il vous plaît.', 'vouloir, conditionnel de politesse', 'voudrais', 'Conditionnel : **voudrais**, avec un s.'),
+      q('Conseil', 'Vous ___ relire le contrat avant de signer.', ['devriez', 'devez', 'devrez', 'deviez'], 'devriez', 'Conseil adouci : conditionnel.'),
+      c('Courriel', 'Bonjour, je voudrai savoir si vous pouvez me rappeler.', ['Bonjour, je voudrais savoir si vous pourriez me rappeler.', 'Bonjour, je voudrais savoir si vous pouvez me rappeler.'], 'Politesse : **voudrais** ; ici « si » est interrogatif, le conditionnel **pourriez** est permis.'),
+      r('Courriel', 'Envoyez-moi le planning, je le veux pour demain.', ['pourriez-vous', 'transmettre', 'souhaiterais'], ['envoyez', 'veux'], 'Pourriez-vous me transmettre le planning ? Je souhaiterais l’avoir pour demain.', 'L’impératif sec devient une question au conditionnel ; « je veux » devient **je souhaiterais**.'),
+    ],
+  }),
+];

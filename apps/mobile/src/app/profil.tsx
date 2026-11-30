@@ -1,8 +1,8 @@
 import { useUser } from '@clerk/expo';
-import { IconAward, IconCheck, IconCrown, IconFlameFilled, IconLock, IconSettings, IconStarFilled, IconTrophyFilled, type Icon } from '@tabler/icons-react-native';
+import { IconAward, IconCheck, IconChevronRight, IconShieldCheck, IconCrown, IconFlameFilled, IconLock, IconSettings, IconStarFilled, IconTrophyFilled, type Icon } from '@tabler/icons-react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TabBar } from '@/components/TabBar';
@@ -21,7 +21,7 @@ const BADGE_ICONS: Record<string, Icon> = {
 
 export default function Profil() {
   const { t } = useTheme();
-  const { me, acts, expressions, api } = useGame();
+  const { me, acts, expressions, api, isAdmin } = useGame();
   const { user } = useUser();
   const insets = useSafeAreaInsets();
   const [stats, setStats] = useState<Stats | null>(null);
@@ -135,16 +135,30 @@ export default function Profil() {
                       {c.category}
                     </Body>
                     <Body size={14} color={t.muted}>
-                      {c.total > 0 ? `${Math.round(c.rate * 100)} % · ${c.total} réponses` : 'Pas encore de réponse'}
+                      {c.total > 0 ? `${c.rate} % · ${c.total} réponses` : 'Pas encore de réponse'}
                     </Body>
                   </View>
-                  <ProgressBar value={Math.round(c.rate * 100)} max={100} />
+                  <ProgressBar value={c.rate} max={100} />
                 </View>
               ))}
             </Card>
           ) : null}
 
           <Body size={14} color={t.muted}>{`${savedCount} expression${savedCount > 1 ? 's' : ''} enregistrée${savedCount > 1 ? 's' : ''} · record de série : ${me.streak.best} jours`}</Body>
+
+          {isAdmin ? (
+            <Pressable accessibilityRole="button" onPress={() => router.push('/admin')}>
+              <Card radius={22} style={{ height: 62, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center' }}>
+                  <IconShieldCheck size={20} color="#FFFFFF" />
+                </View>
+                <Body size={15} weight="semibold" style={{ flex: 1 }}>
+                  Administration du contenu
+                </Body>
+                <IconChevronRight size={20} color={t.muted} />
+              </Card>
+            </Pressable>
+          ) : null}
 
           <View style={{ overflow: 'hidden', paddingHorizontal: 16, paddingVertical: 12, borderRadius: 24, backgroundColor: t.invBg, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
             <View style={{ position: 'absolute', right: -40, top: -50, width: 150, height: 150, borderRadius: 75, backgroundColor: BLUE, opacity: 0.35 }} />

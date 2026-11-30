@@ -110,6 +110,30 @@ export type Stats = {
   weak: { lessonId: string; title: string; rate: number }[];
   achievements: { key: string; label: string; kind: string; value: number; target: number; reward: Reward; reached: boolean; claimed: boolean }[];
 };
+export type ReviewItem = { lessonId: string; title: string; category: Category; dueDay: string; inDays: number; step: number; lapses: number };
+export type ReviewPlan = { today: string; steps: number[]; due: ReviewItem[]; upcoming: ReviewItem[]; perSession: number };
+export type LessonStatus = 'draft' | 'review' | 'validated' | 'published';
+type AdminBase = { id: string; situation?: string; explanation: string; strictCase?: boolean; sentence: string };
+export type AdminExercise =
+  | (AdminBase & { type: 'qcm'; options: string[]; answer: string })
+  | (AdminBase & { type: 'trous'; hint: string; answers: string[] })
+  | (AdminBase & { type: 'correction'; answers: string[] })
+  | (AdminBase & { type: 'conjugaison'; verb: string; tense: string; person: string; answers: string[] })
+  | (AdminBase & { type: 'reformulation'; keywords: string[]; forbidden: string[]; model: string });
+export type AdminLesson = Lesson & { exercises: AdminExercise[] };
+export type AdminList = {
+  acts: { number: number; name: string; lessons: { id: string; number: number; category: Category; title: string; status: LessonStatus | 'missing'; edited: boolean; answers: number; rate: number }[] }[];
+  counts: Record<LessonStatus, number>;
+  totals: { players: number; answers: number; rate: number };
+};
+export type AdminDetail = {
+  lesson: AdminLesson;
+  status: LessonStatus;
+  edited: boolean;
+  updatedAt: string;
+  hasSource: boolean;
+  stats: { answers: number; rate: number; exercises: { id: string; answers: number; rate: number; frequentMistakes: { given: string; count: number }[] }[] };
+};
 export type Expression = { id: string; term: string; nature: string; definition: string; example: string; saved: boolean };
 
 /** Erreur renvoyée par l'API, avec son code (« energy », « gems »…) et ses détails. */

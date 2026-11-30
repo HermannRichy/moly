@@ -16,6 +16,22 @@ function build(): Inner | string[] {
   const missing = [!databaseUrl && 'DATABASE_URL', !secretKey && 'CLERK_SECRET_KEY'].filter((name): name is string => Boolean(name));
   if (!databaseUrl || !secretKey) return missing;
   const clerk = createClerkClient({ secretKey });
+  // Admins : métadonnée publique Clerk { "role": "admin" }, ou liste ADMIN_USER_IDS. Résultat gardé 5 minutes.
+  const listed = new Set((process.env.ADMIN_USER_IDS ?? '').split(',').map((id) => id.trim()).filter(Boolean));
+  const cache = new Map<string, { admin: boolean; until: number }>();
+  const isAdmin = async (userId: string) => {
+    if (listed.has(userId)) return true;
+    const hit = cache.get(userId);
+    if (hit && hit.until > Date.now()) return hit.admin;
+    try {
+      const user = await clerk.users.getUser(userId);
+      const admin = (user.publicMetadata as { role?: string } | undefined)?.role === 'admin';
+      cache.set(userId, { admin, until: Date.now() + 5 * 60_000 });
+      return admin;
+    } catch {
+      return false;
+    }
+  };
   return createApp({
     db: drizzle(neon(databaseUrl), { schema }),
     authenticate: async (token) => {
@@ -29,6 +45,7 @@ function build(): Inner | string[] {
     deleteIdentity: async (userId) => {
       await clerk.users.deleteUser(userId);
     },
+    isAdmin,
   });
 }
 

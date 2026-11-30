@@ -1,0 +1,277 @@
+import type { Lesson } from '../types.js';
+import { c, j, lesson, q, r, row, t } from './helpers.js';
+
+export const acte5: Lesson[] = [
+  lesson({
+    id: 'subjonctif-formation',
+    hook: ['Le mode du souhait', '« Il faut que tu viennes. »', 'Le subjonctif exprime ce qui est voulu, craint ou possible, pas ce qui est certain. Sa formation tient en une phrase.'],
+    rule: 'Le subjonctif présent se forme sur le radical de **ils** au présent de l’indicatif, auquel on ajoute **-e, -es, -e, -ions, -iez, -ent**. Ils finissent → que je finiss**e** ; ils prennent → que je prenn**e** ; ils parlent → que je parl**e**.',
+    why: 'Pour beaucoup de verbes en -er, le subjonctif ressemble au présent (que je parle / je parle). La différence apparaît avec **nous** et **vous** (que nous parl**ions**) et avec les autres groupes (que je finisse, que je prenne).',
+    table: {
+      title: 'Conjuguer « finir » au subjonctif',
+      rows: [row('que je', 'finiss', 'e'), row('que tu', 'finiss', 'es'), row('qu’il, qu’elle', 'finiss', 'e'), row('que nous', 'finiss', 'ions'), row('que vous', 'finiss', 'iez'), row('qu’ils, qu’elles', 'finiss', 'ent')],
+    },
+    examples: [
+      ['Il faut que nous **partions**.', 'Radical de « ils partent » + **-ions**.', true],
+      ['Je veux que tu **prennes** ta place.', 'Ils prennent → que tu prenn**es**.', true],
+      ['Il faut que vous **étudiiez**.', 'Radical « étudi- » + **-iez** : deux i.', true],
+      ['Il faut que tu choisis.', 'Faute : **que tu choisisses**.', false],
+    ],
+    pitfalls: [
+      'Avec **nous** et **vous**, certains verbes reprennent le radical de nous au présent : que nous **venions**, que vous **preniez**.',
+      'Les verbes en **-ier** et **-yer** donnent deux i ou yi : que nous **criions**, que vous **payiez**.',
+      '**Que je croie, que je voie** prennent un **e** final, à ne pas confondre avec je crois, je vois.',
+    ],
+    tip: 'Mettez **« il faut que »** devant le verbe et partez de **« ils … »** au présent : le subjonctif sort tout seul.',
+    deeper: ['Un mode qui recule ?', 'Évolution de la langue', 'Contrairement à une idée reçue, le subjonctif présent se porte très bien en français parlé : « il faut que j’y aille » s’entend partout. Ce sont ses formes du passé, l’imparfait et le plus-que-parfait du subjonctif, qui ont disparu de l’usage courant.'],
+    ex: [
+      j('Consigne', 'Il faut que vous ___ ce formulaire avant midi.', 'remplir', 'subjonctif présent', 'vous', 'remplissiez', 'Radical de « ils remplissent » + **-iez**.'),
+      j('Message', 'Je souhaite que tu ___ le temps de lire mon courriel.', 'prendre', 'subjonctif présent', 'tu', 'prennes', 'Ils prennent → que tu prenn**es**.'),
+      q('Courriel', 'Il est important que nous ___ ensemble.', ['travaillions', 'travaillons', 'travaillerons', 'travaillerions'], 'travaillions', 'Subjonctif : **-ions**, à distinguer du présent « travaillons ».'),
+      t('Réunion', 'Il faut que chacun ___ (choisir) un créneau.', 'choisir, au subjonctif', 'choisisse', 'Ils choisissent → qu’il choisiss**e**.'),
+      c('Note', 'Il faut que vous lisez le rapport et que vous le validez.', 'Il faut que vous lisiez le rapport et que vous le validiez.', 'Après « il faut que » : subjonctif, **lisiez** et **validiez**.'),
+      r('Courriel', 'Vous devez me renvoyer le contrat signé avant vendredi.', ['essentiel', 'retourniez', 'signé'], ['devez', 'renvoyer'], 'Il est essentiel que vous me retourniez le contrat signé avant vendredi.', 'L’obligation brute devient une tournure soutenue ; après « il est essentiel que », le subjonctif **retourniez**.'),
+    ],
+  }),
+
+  lesson({
+    id: 'subjonctif-irreguliers',
+    hook: ['Les plus utilisés, les plus fautifs', '« Il faut que j’aille » ou « que j’alle » ?', 'Une dizaine de verbes ont un subjonctif à part. Ce sont justement les plus fréquents.'],
+    rule: 'Subjonctifs irréguliers à connaître : **être** (que je sois, que nous soyons), **avoir** (que j’aie, qu’il ait, que nous ayons), **aller** (que j’aille, que nous allions), **faire** (que je fasse), **pouvoir** (que je puisse), **savoir** (que je sache), **vouloir** (que je veuille, que nous voulions), **valoir** (que je vaille).',
+    why: 'Ces verbes ne suivent pas la règle du radical de « ils ». Les fautes les plus courantes : « qu’il **soit** » écrit « soi » ou « soient », « que j’**aie** » écrit « ai », et « que nous **soyons** » écrit « soyions ».',
+    table: {
+      title: 'Être et avoir au subjonctif',
+      rows: [row('que je', 'soi', 's', 'que j’aie'), row('que tu', 'soi', 's', 'que tu aies'), row('qu’il', 'soi', 't', 'qu’il ait'), row('que nous', 'soy', 'ons', 'que nous ayons'), row('que vous', 'soy', 'ez', 'que vous ayez'), row('qu’ils', 'soi', 'ent', 'qu’ils aient')],
+    },
+    examples: [
+      ['Il faut que je **sois** à l’heure.', 'Être : que je sois, avec un **s**.', true],
+      ['Bien que j’**aie** du retard…', 'Avoir : que j’aie, avec **-ie**.', true],
+      ['Pour que nous **soyons** prêts.', 'Pas de i après le y : soyons.', true],
+      ['Il faut que nous soyions prêts.', 'Faute : **soyons**, sans i.', false],
+    ],
+    pitfalls: [
+      '**Que nous soyons, que nous ayons** : jamais de i après le y.',
+      '**Que j’aie** (subjonctif) s’écrit différemment de **j’ai** (indicatif).',
+      '**Qu’il ait** se termine par **-t**, **qu’ils aient** par **-ent**.',
+    ],
+    tip: 'Pour **être** et **avoir** au subjonctif, retenez : **soyons, soyez, ayons, ayez**, sans aucun i.',
+    deeper: ['« Que je sache »', 'Locution', '« Il n’est pas venu, **que je sache**. » Cette tournure figée, au subjonctif, signifie « autant que je sache, à ma connaissance ». Elle ne s’emploie qu’en phrase négative ou interrogative, et donne une touche soutenue au discours.'],
+    ex: [
+      j('Consigne', 'Il faut que vous ___ patients.', 'être', 'subjonctif présent', 'vous', 'soyez', 'Être au subjonctif : **soyez**, sans i.'),
+      j('Message', 'Je veux que tu ___ le temps de te reposer.', 'avoir', 'subjonctif présent', 'tu', 'aies', 'Avoir au subjonctif : que tu **aies**.'),
+      q('Courriel', 'Il faut que j’___ à la banque cet après-midi.', ['aille', 'alle', 'aie', 'ailles'], 'aille', 'Aller au subjonctif : que j’**aille**.'),
+      t('Réunion', 'Il est nécessaire que nous ___ (savoir) la vérité.', 'savoir, au subjonctif', 'sachions', 'Savoir : que nous **sachions**.'),
+      c('Note', 'Bien que j’ai prévenu l’équipe, il faut qu’elle soit prête et qu’elle fait attention.', 'Bien que j’aie prévenu l’équipe, il faut qu’elle soit prête et qu’elle fasse attention.', '« Bien que » appelle le subjonctif : **aie**. Faire au subjonctif : **fasse**.'),
+      r('Courriel', 'Faut que vous puissiez venir, c’est important.', ['indispensable', 'puissiez', 'présents'], ['faut que'], 'Il est indispensable que vous puissiez être présents.', 'Le sujet « il » ne s’omet pas à l’écrit. Après « il est indispensable que », le subjonctif **puissiez**.'),
+    ],
+  }),
+
+  lesson({
+    id: 'il-faut-que',
+    hook: ['Une liste à garder sous la main', '« Je veux qu’il vient » sonne faux.', 'Certains mots déclenchent le subjonctif à coup sûr. Les reconnaître évite la faute.'],
+    rule: 'Le subjonctif s’emploie après les verbes et expressions de **volonté** (vouloir, exiger, souhaiter que), d’**obligation** (il faut que, il est nécessaire que), de **sentiment** (être content, regretter, craindre que), de **doute** (douter que) et de **possibilité** (il est possible que).',
+    why: 'Le subjonctif présente un fait comme envisagé, non comme réel. L’indicatif, lui, affirme. C’est pourquoi « je sais qu’il **vient** » prend l’indicatif, mais « je veux qu’il **vienne** » le subjonctif.',
+    examples: [
+      ['Je souhaite que vous **réussissiez**.', 'Souhait : subjonctif.', true],
+      ['Je regrette qu’il **parte**.', 'Sentiment : subjonctif.', true],
+      ['Je pense qu’il **viendra**.', 'Opinion affirmative : indicatif.', true],
+      ['Il est possible qu’il pleut demain.', 'Faute : possibilité, donc **qu’il pleuve**.', false],
+    ],
+    pitfalls: [
+      '**Penser, croire, trouver que** à la forme affirmative prennent l’**indicatif** ; à la forme négative ou interrogative, le **subjonctif** : je ne pense pas qu’il **vienne**.',
+      '**Espérer que** prend l’indicatif : j’espère qu’il **viendra**.',
+      '**Il est probable que** prend l’indicatif, **il est possible que** le subjonctif.',
+    ],
+    tip: 'Si le fait est **certain**, indicatif. S’il est **voulu, craint ou incertain**, subjonctif.',
+    deeper: ['« Espérer » : l’exception logique', 'Grammaire', 'On pourrait croire qu’« espérer » appelle le subjonctif, comme « souhaiter ». Mais l’espoir porte sur un avenir jugé probable, d’où l’indicatif : « J’espère qu’il **viendra** ». À la forme négative, le subjonctif redevient possible : « Je n’espère pas qu’il **vienne** ».'],
+    ex: [
+      q('Courriel', 'Nous souhaitons que vous ___ satisfait de nos services.', ['soyez', 'êtes', 'serez', 'seriez'], 'soyez', 'Souhait : subjonctif.'),
+      q('Message', 'Je pense qu’il ___ raison.', ['a', 'ait', 'aie', 'aura'], 'a', '« Penser que » à la forme affirmative : indicatif.'),
+      q('Message', 'Je ne pense pas qu’il ___ raison.', ['ait', 'a', 'aura', 'avait'], 'ait', 'Forme négative : subjonctif.'),
+      j('Lettre', 'Je regrette que vous ___ partir si tôt.', 'devoir', 'subjonctif présent', 'vous', 'deviez', 'Sentiment : subjonctif, **deviez**.'),
+      c('Courriel', 'J’espère que vous alliez bien et je veux que vous savez que nous sommes là.', 'J’espère que vous allez bien et je veux que vous sachiez que nous sommes là.', '« Espérer que » : indicatif (**allez**). « Vouloir que » : subjonctif (**sachiez**).'),
+      r('Courriel', 'Faut que tu rappelles le client.', ['impératif', 'rappeliez', 'client'], ['faut que', 'tu'], 'Il est impératif que vous rappeliez le client.', 'Le vouvoiement et la tournure « il est impératif que » + subjonctif conviennent à un message professionnel.'),
+    ],
+  }),
+
+  lesson({
+    id: 'bien-que-pour-que',
+    hook: ['Des conjonctions exigeantes', '« Bien qu’il est tard, je reste. »', 'Faux ! « Bien que » ne supporte que le subjonctif. Il n’est pas le seul.'],
+    rule: 'Certaines conjonctions imposent le subjonctif : **bien que, quoique** (concession), **pour que, afin que** (but), **avant que, jusqu’à ce que** (temps), **à condition que, pourvu que** (condition), **sans que, de peur que, à moins que**.',
+    why: 'Ces conjonctions présentent un fait non encore réalisé, ou dont on ne tire pas la conséquence attendue. L’indicatif, qui affirme, ne convient pas. Avec certaines (avant que, à moins que, de peur que), on peut ajouter un **ne** explétif, sans valeur négative.',
+    examples: [
+      ['Bien qu’il **soit** tard, je reste.', 'Concession : subjonctif.', true],
+      ['Je vous l’envoie pour que vous **puissiez** le relire.', 'But : subjonctif.', true],
+      ['Partons avant qu’il ne **pleuve**.', '« Ne » explétif facultatif, sans sens négatif.', true],
+      ['Quoique le projet est ambitieux, il est réalisable.', 'Faute : **soit**.', false],
+    ],
+    pitfalls: [
+      '**Quoique** en un mot (bien que) prend le subjonctif ; **quoi que** en deux mots signifie « quelle que soit la chose que ».',
+      'Le **ne** explétif après « avant que » n’est pas une négation : « avant qu’il ne parte » = avant son départ.',
+      '**Après que** n’est pas dans la liste : il prend l’indicatif (leçon suivante).',
+    ],
+    tip: 'Retenez le trio : **bien que, pour que, avant que**, et toute leur famille. Après eux, toujours le subjonctif.',
+    deeper: ['Le « ne » explétif', 'Langue soutenue', 'Après **avant que, à moins que, de peur que, de crainte que**, et après les verbes de crainte (je crains qu’il **ne** vienne), on peut ajouter un « ne » qui n’a aucune valeur négative. Il est facultatif et marque un registre soutenu. Pour exprimer une vraie négation, il faut « ne… pas » : je crains qu’il **ne** vienne **pas**.'],
+    ex: [
+      q('Rapport', 'Bien que les ventes ___ en hausse, la marge diminue.', ['soient', 'sont', 'seront', 'étaient'], 'soient', '« Bien que » impose le subjonctif.'),
+      j('Courriel', 'Je vous envoie le fichier pour que vous ___ le vérifier.', 'pouvoir', 'subjonctif présent', 'vous', 'puissiez', 'But : subjonctif, **puissiez**.'),
+      t('Consigne', 'Restez ici jusqu’à ce que le responsable ___ (revenir).', 'revenir, au subjonctif', 'revienne', '« Jusqu’à ce que » : subjonctif.'),
+      q('Message', 'Nous partirons à 8 h, à moins qu’il ___ un imprévu.', ['n’y ait', 'y a', 'y aura', 'n’y a'], 'n’y ait', '« À moins que » : subjonctif, souvent avec un « ne » explétif.'),
+      c('Note', 'Quoique la réunion est terminée, les participants restent jusqu’à ce que le directeur part.', 'Quoique la réunion soit terminée, les participants restent jusqu’à ce que le directeur parte.', '« Quoique » et « jusqu’à ce que » appellent le subjonctif : **soit**, **parte**.'),
+      r('Courriel', 'Même si c’est dur, on va le faire.', ['bien que', 'difficile', 'nous', 'mènerons'], ['dur', 'on'], 'Bien que la tâche soit difficile, nous la mènerons à bien.', '« Bien que » + subjonctif (**soit**) remplace « même si ». « Mener à bien » est plus soutenu que « faire ».'),
+    ],
+  }),
+
+  lesson({
+    id: 'apres-que',
+    minutes: 4,
+    hook: ['Une faute devenue courante', '« Après qu’il soit parti… »', 'On l’entend partout, mais la règle est claire : après que + indicatif.'],
+    rule: '**Après que** est suivi de l’**indicatif** : après qu’il **est** parti, après que nous **avons** signé, après qu’il **eut** fini. À l’inverse, **avant que** est suivi du **subjonctif** : avant qu’il **parte**.',
+    why: '« Après que » introduit un fait accompli, donc réel : l’indicatif s’impose. « Avant que » introduit un fait pas encore réalisé : subjonctif. L’usage oral, par analogie avec « avant que », a répandu le subjonctif fautif.',
+    examples: [
+      ['Après que vous **avez** signé, le contrat est valable.', 'Fait accompli : indicatif.', true],
+      ['Après qu’il **fut** parti, le calme revint.', 'Récit au passé : passé antérieur ou plus-que-parfait.', true],
+      ['Avant qu’il **parte**, saluez-le.', 'Fait à venir : subjonctif.', true],
+      ['Après que nous ayons discuté, nous avons décidé.', 'Faute : **avons discuté**.', false],
+    ],
+    pitfalls: [
+      'Après que + indicatif, mais **avant que** + subjonctif.',
+      'Pour éviter l’hésitation, remplacez par un nom ou un infinitif passé : **après la signature**, **après avoir signé**.',
+      'Les temps composés sont fréquents : après qu’il **a** fini, après qu’il **avait** fini, après qu’il **aura** fini.',
+    ],
+    tip: 'En cas de doute, contournez : **« après avoir + participe »** ou **« après + nom »** évitent la difficulté avec élégance.',
+    deeper: ['L’Académie et l’usage', 'Norme', 'L’Académie française rappelle régulièrement que « après que » doit être suivi de l’indicatif. Le subjonctif s’est pourtant répandu, y compris chez de grands auteurs du XXe siècle. Dans un écrit soigné, l’indicatif reste la seule forme irréprochable.'],
+    ex: [
+      q('Compte rendu', 'Après que le directeur ___ parlé, la séance a été levée.', ['a', 'ait', 'aie', 'avait eu'], 'a', '« Après que » : indicatif.'),
+      q('Consigne', 'Avant que vous ___, signez le registre.', ['partiez', 'partez', 'partirez', 'êtes parti'], 'partiez', '« Avant que » : subjonctif.'),
+      t('Récit', 'Après qu’elle ___ (être) partie, il a rangé la salle.', 'être, après « après que »', 'était', 'Fait accompli dans le passé : indicatif, plus-que-parfait.'),
+      j('Courriel', 'Après que vous ___ le formulaire, vous recevrez un accusé.', 'envoyer', 'futur antérieur', 'vous', 'aurez envoyé', 'Fait futur accompli : futur antérieur de l’indicatif.'),
+      c('Rapport', 'Après que les résultats soient publiés, nous ajusterons la stratégie.', 'Après que les résultats seront publiés, nous ajusterons la stratégie.', '« Après que » : indicatif, ici au futur.'),
+      r('Courriel', 'Après qu’on ait reçu votre paiement, on envoie la commande.', ['après réception', 'paiement', 'expédierons'], ['ait', 'on'], 'Après réception de votre paiement, nous expédierons la commande.', '« Après + nom » contourne la difficulté avec élégance ; « nous » remplace « on ».'),
+    ],
+  }),
+
+  lesson({
+    id: 'subjonctif-passe',
+    hook: ['Un fait accompli, mais incertain', '« Je suis content que tu aies réussi. »', 'Le subjonctif passé parle d’une action terminée, vue à travers un sentiment ou une volonté.'],
+    rule: 'Le subjonctif passé se forme avec l’auxiliaire **avoir** ou **être au subjonctif présent**, suivi du **participe passé** : que j’**aie** fini, qu’elle **soit** partie. Il exprime une action **achevée** par rapport au verbe principal.',
+    why: 'Il se forme avec « aie » et « soit », deux formes souvent mal orthographiées. Il s’emploie aussi pour une action achevée dans le futur : « il faut que vous **ayez fini** avant midi ».',
+    table: {
+      title: 'Finir et partir au subjonctif passé',
+      rows: [row('que j’', 'aie ', 'fini'), row('qu’il', 'ait ', 'fini'), row('que nous', 'ayons ', 'fini'), row('que je', 'sois ', 'parti(e)'), row('que vous', 'soyez ', 'parti(e)s'), row('qu’ils', 'soient ', 'partis')],
+    },
+    examples: [
+      ['Je regrette que vous **ayez attendu**.', 'Action achevée, sentiment au présent.', true],
+      ['Il faut que tout **soit terminé** à 18 h.', 'Action achevée à un moment futur.', true],
+      ['Bien qu’elle **soit arrivée** en retard, elle a tout compris.', 'Concession sur un fait passé.', true],
+      ['Je suis heureux que tu ai réussi.', 'Faute : **aies réussi**.', false],
+    ],
+    pitfalls: [
+      '**Que j’aie** (avec e) et **qu’il ait** (avec t) : jamais « que j’ai ».',
+      'Les accords suivent les règles habituelles : qu’elles **soient** venu**es**.',
+      'Après « bien que » et « avant que », le subjonctif passé est fréquent.',
+    ],
+    tip: 'Remplacez par **« que je sois parti »** ou **« que nous ayons fini »** : si la tournure fonctionne, c’est un subjonctif passé.',
+    deeper: ['Le plus-que-parfait du subjonctif', 'Littérature', 'En langue classique, après un verbe au passé, on employait le **plus-que-parfait du subjonctif** : « Je doutais qu’il **eût compris** ». Aujourd’hui, on dit « je doutais qu’il **ait compris** ». La forme ancienne demeure dans les textes littéraires, surtout à la 3e personne.'],
+    ex: [
+      j('Lettre', 'Nous sommes ravis que vous ___ notre invitation.', 'accepter', 'subjonctif passé', 'vous', 'ayez accepté', 'Action achevée : subjonctif passé avec « ayez ».'),
+      q('Courriel', 'Il faut que le dossier ___ envoyé avant jeudi.', ['ait été', 'a été', 'aura été', 'avait été'], 'ait été', 'Action achevée dans le futur, après « il faut que » : subjonctif passé.'),
+      t('Message', 'Je suis désolé que tu ___ (attendre) si longtemps.', 'attendre, au subjonctif passé', 'aies attendu', 'Subjonctif passé : que tu **aies attendu**.'),
+      j('Récit', 'Bien qu’elles ___ en retard, elles ont été accueillies.', 'arriver', 'subjonctif passé', 'elles', 'soient arrivées', 'Arriver prend être : **soient arrivées**.'),
+      c('Note', 'Je doute qu’il ai lu le rapport avant qu’elle soit partie.', 'Je doute qu’il ait lu le rapport avant qu’elle soit partie.', 'Subjonctif passé d’avoir : **qu’il ait**.'),
+      r('Courriel', 'Désolé que vous ayez dû attendre.', ['regrettons', 'ayez dû', 'patienter'], ['désolé', 'attendre'], 'Nous regrettons que vous ayez dû patienter.', '« Nous regrettons que » + subjonctif passé est la formule soutenue d’excuse.'),
+    ],
+  }),
+
+  lesson({
+    id: 'imperatif',
+    hook: ['Un ordre, une consigne, un conseil', '« Mange ! Finis ! Prends ! »', 'Pourquoi « mange » sans s, mais « finis » et « prends » avec ? La règle tient dans la terminaison du verbe.'],
+    rule: 'L’impératif n’a que trois personnes et pas de sujet : **mange, mangeons, mangez**. Les verbes en **-er** (et **aller**, **ouvrir**, **offrir**, **cueillir**…) n’ont **pas de s** à la 2e personne du singulier : parle, va, ouvre. Les autres verbes gardent le **s** : finis, prends, viens, fais.',
+    why: 'À l’impératif, « tu » disparaît, et avec lui le réflexe du **s**. Or le s se garde pour les verbes qui ne finissent pas par **-e** au présent. C’est la principale source de fautes.',
+    table: {
+      title: 'L’impératif présent',
+      rows: [row('parler', 'parl', 'e', 'pas de s'), row('aller', 'v', 'a', 'pas de s'), row('ouvrir', 'ouvr', 'e', 'pas de s'), row('finir', 'fin', 'is'), row('venir', 'vien', 's'), row('être · avoir', '', 'sois · aie', 'formes du subjonctif')],
+    },
+    examples: [
+      ['**Regarde** ce document.', '1er groupe : pas de s.', true],
+      ['**Prends** ton temps.', '3e groupe : s.', true],
+      ['**Soyez** les bienvenus.', 'Être : forme du subjonctif.', true],
+      ['Envoies-moi le lien.', 'Faute : **envoie-moi**, sans s.', false],
+    ],
+    pitfalls: [
+      '**Sois, aie, sache, veuillez** : être, avoir, savoir et vouloir empruntent leurs formes au subjonctif.',
+      'Le s revient devant **en** et **y** : vas-**y**, mange**s**-en (voir la leçon suivante).',
+      '**Aie** (avoir) ne prend pas de s : aie confiance.',
+    ],
+    tip: 'Regardez le présent avec « tu » : si le verbe se termine par **-es** (tu parles), l’impératif perd le s (parle). Sinon, il le garde (tu finis → finis).',
+    deeper: ['L’impératif passé', 'Grammaire', 'Il existe un **impératif passé**, rare mais élégant : « **Aie terminé** avant midi. » Il exprime une action qui devra être achevée à un moment donné. On le rencontre surtout dans les consignes formelles.'],
+    ex: [
+      q('Consigne', '___ le formulaire en lettres capitales.', ['Remplis', 'Remplit', 'Rempli', 'Remplie'], 'Remplis', '2e groupe : l’impératif garde le **s**.'),
+      q('Message', '___ le contrat dès que possible.', ['Envoie', 'Envoies', 'Envoit', 'Envoye'], 'Envoie', 'Verbe en -er : pas de **s** à l’impératif.'),
+      j('Accueil', '___ les bienvenus !', 'être', 'impératif présent', 'vous', 'Soyez', 'Être à l’impératif : **soyez**.'),
+      t('Conseil', '___ (avoir) confiance en toi.', 'avoir, à l’impératif', 'Aie', 'Avoir à l’impératif : **aie**, sans s.'),
+      c('Message', 'Viens vite et apportes les clés, ouvres la porte.', 'Viens vite et apporte les clés, ouvre la porte.', '« Viens » garde le s ; « apporte » et « ouvre » n’en ont pas.'),
+      r('Courriel', 'Envoie-moi ça vite, stp.', ['veuillez', 'transmettre', 'document', 'rapidement'], ['stp', 'envoie'], 'Veuillez me transmettre ce document rapidement.', '**Veuillez** est l’impératif de politesse ; « stp » est une abréviation familière.'),
+    ],
+  }),
+
+  lesson({
+    id: 'imperatif-pronoms',
+    hook: ['Des traits d’union bien placés', '« Donne-le-moi » ou « donne-moi-le » ?', 'À l’impératif, les pronoms passent après le verbe, dans un ordre précis, reliés par des traits d’union.'],
+    rule: 'À l’impératif **affirmatif**, les pronoms se placent **après le verbe** et sont reliés par des **traits d’union** : prends-**le**, dis-**moi**, donne-**le-moi**. L’ordre est : le pronom COD avant le COI (**le, la, les** avant **moi, lui, nous, leur**). **Moi** et **toi** deviennent **m’** et **t’** devant **en** et **y** : donne-m’en.',
+    why: 'Les traits d’union et l’ordre des pronoms sont souvent oubliés à l’écrit. Autre piège : le **s** euphonique devant **en** et **y** : va**s**-y, donne**s**-en, cueille**s**-en.',
+    examples: [
+      ['**Donne-le-moi**.', 'COD avant COI, deux traits d’union.', true],
+      ['**Vas-y**.', 'Le s revient devant **y**.', true],
+      ['**Parlons-en** demain.', 'Trait d’union avec **en**.', true],
+      ['Donne moi le dossier.', 'Faute : **donne-moi**, avec un trait d’union.', false],
+    ],
+    pitfalls: [
+      'À l’impératif **négatif**, les pronoms repassent devant le verbe, sans trait d’union : **ne le** dis **pas**.',
+      'Devant en et y, le s revient : **manges-en**, **vas-y** ; mais pas si « en » est une préposition : va **en** ville.',
+      '**Moi** devient **m’** devant en : donne-**m’en**, jamais « donne-moi-z-en ».',
+    ],
+    tip: 'Affirmatif : pronoms **derrière** avec traits d’union. Négatif : pronoms **devant**, sans traits d’union.',
+    deeper: ['Le « t » euphonique ne vient pas ici', 'Typographie', 'On écrit « va-t-il » avec un **t** entre deux traits d’union, mais « va-t’en » avec une apostrophe : dans ce cas, **t’** est le pronom « toi » élidé, et non une lettre euphonique. La différence est subtile, mais elle se voit à l’écrit.'],
+    ex: [
+      q('Message', 'Le rapport ? ___, s’il te plaît.', ['Donne-le-moi', 'Donne-moi-le', 'Donne le moi', 'Donnes-le-moi'], 'Donne-le-moi', 'COD « le » avant COI « moi », reliés par des traits d’union.'),
+      q('Encouragement', 'Tu hésites ? ___ !', ['Vas-y', 'Va-y', 'Va y', 'Vas y'], 'Vas-y', 'Devant **y**, le s revient : **vas-y**.'),
+      t('Réunion', 'Ce point est important : ___ (parler, nous, en) demain.', 'impératif + en', 'parlons-en', 'Pronom **en** après le verbe, avec un trait d’union.'),
+      t('Consigne', 'Ces fichiers, ne ___ supprime pas.', 'pronom à l’impératif négatif', 'les', 'À l’impératif négatif, le pronom se place devant le verbe.'),
+      c('Message', 'Prends les clés et donne moi les, puis va t-en.', 'Prends les clés et donne-les-moi, puis va-t’en.', 'Pronoms après le verbe avec traits d’union ; dans **va-t’en**, t’ est le pronom élidé.'),
+      r('Courriel', 'Envoie-le-moi et dis-moi si ça va.', ['veuillez', 'me le', 'transmettre', 'convient'], ['envoie', 'ça va'], 'Veuillez me le transmettre et m’indiquer si cela vous convient.', 'Avec « veuillez », les pronoms se placent devant l’infinitif : **me le** transmettre.'),
+    ],
+  }),
+
+  lesson({
+    id: 'subjonctif-imparfait',
+    hook: ['Un temps de littérature', '« Il fallait qu’il partît. »', 'Vous ne l’écrirez presque jamais, mais vous le lirez. Savoir le reconnaître évite les contresens.'],
+    rule: 'L’imparfait du subjonctif se forme sur le **passé simple** : on prend la 2e personne du singulier et on ajoute **-se, -ses, -t, -sions, -siez, -sent**, avec un accent circonflexe sur la voyelle à la 3e personne du singulier. Tu parlas → qu’il parl**ât** ; tu finis → qu’il fin**ît** ; tu vins → qu’il v**înt**. On le reconnaît surtout à l’**accent circonflexe** de la 3e personne du singulier.',
+    why: 'Il apparaît dans la littérature classique, après un verbe principal au passé. Il est facile à confondre avec le passé simple : « il **fut** » (passé simple) et « qu’il **fût** » (subjonctif imparfait) ne diffèrent que par l’accent.',
+    table: {
+      title: 'Les formes les plus rencontrées',
+      rows: [row('être', 'qu’il f', 'ût', 'passé simple : il fut'), row('avoir', 'qu’il e', 'ût', 'passé simple : il eut'), row('faire', 'qu’il f', 'ît', 'passé simple : il fit'), row('venir', 'qu’il v', 'înt', 'passé simple : il vint'), row('parler', 'qu’il parl', 'ât', 'passé simple : il parla'), row('pouvoir', 'qu’il p', 'ût', 'passé simple : il put')],
+    },
+    examples: [
+      ['Il fallait qu’elle **vînt**.', 'Subjonctif imparfait de venir.', true],
+      ['Bien qu’il **fût** tard, nous restâmes.', 'Accent circonflexe : subjonctif.', true],
+      ['Il **fut** surpris.', 'Pas d’accent : passé simple.', true],
+      ['Il fallait qu’il fut présent.', 'Faute : **fût**, avec l’accent du subjonctif.', false],
+    ],
+    pitfalls: [
+      'Passé simple : il **fut**, il **eut**, il **fit**. Subjonctif imparfait : qu’il **fût**, qu’il **eût**, qu’il **fît**.',
+      'Dans l’usage moderne, on le remplace par le subjonctif présent : il fallait qu’il **vienne**.',
+      '**Eût** peut aussi être un conditionnel passé littéraire : « on **eût** dit… » (on aurait dit).',
+    ],
+    tip: 'Repérez la conjonction **que** : « qu’il fût » est un subjonctif (accent) ; « il fut » sans « que » est un passé simple.',
+    deeper: ['« Qu’il fût » ou « qu’il soit » ?', 'Norme et usage', 'La règle classique demandait l’imparfait du subjonctif après un verbe au passé. L’usage moderne l’a abandonné au profit du présent, et l’Académie admet aujourd’hui « il fallait qu’il vienne ». L’imparfait du subjonctif reste une marque de style, à employer avec parcimonie, surtout à la 3e personne du singulier.'],
+    ex: [
+      q('Lecture', 'Dans « Il fallait qu’il fût là », « fût » est ___.', ['un subjonctif imparfait', 'un passé simple', 'un futur', 'un imparfait de l’indicatif'], 'un subjonctif imparfait', 'L’accent circonflexe et « que » signalent le subjonctif imparfait.'),
+      q('Lecture', 'Dans « Il fut surpris », « fut » est ___.', ['un passé simple', 'un subjonctif imparfait', 'un futur', 'un participe passé'], 'un passé simple', 'Pas d’accent et pas de « que » : passé simple.'),
+      q('Littérature', 'Bien qu’il ___ malade, il continua son travail.', ['fût', 'fut', 'fus', 'fût-il'], 'fût', 'Après « bien que », subjonctif : **fût**, avec l’accent.'),
+      t('Lecture', 'Il ordonna qu’on ___ (faire) silence.', 'faire, subjonctif imparfait', 'fît', 'Subjonctif imparfait de faire : **fît**, avec l’accent circonflexe.'),
+      c('Récit', 'Il fallait qu’il eut terminé avant qu’elle ne vint.', 'Il fallait qu’il eût terminé avant qu’elle ne vînt.', 'Subjonctif après « que » : **eût** (plus-que-parfait) et **vînt** (imparfait), avec l’accent.'),
+      r('Récit littéraire', 'Il voulait qu’elle vienne tout de suite.', ['exigeait', 'vînt', 'sur-le-champ'], ['tout de suite'], 'Il exigeait qu’elle vînt sur-le-champ.', 'Dans un récit littéraire, l’imparfait du subjonctif **vînt** et « sur-le-champ » donnent une couleur classique.'),
+    ],
+  }),
+];

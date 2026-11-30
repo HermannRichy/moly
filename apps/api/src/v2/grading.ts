@@ -1,10 +1,9 @@
 import type { Exercise } from './types.js';
 
 /** Met deux réponses sur un pied d'égalité : casse, apostrophes, guillemets, espaces et ponctuation finale. */
-export function normalize(value: string): string {
-  return value
-    .normalize('NFC')
-    .toLowerCase()
+export function normalize(value: string, keepCase = false): string {
+  const text = value.normalize('NFC');
+  return (keepCase ? text : text.toLowerCase())
     .replace(/[’‘`´]/g, "'")
     .replace(/[«»“”"]/g, '')
     .replace(/[  ]/g, ' ')
@@ -32,17 +31,19 @@ function containsTerm(text: string, term: string): boolean {
 export type Grade = { correct: boolean; expected: string };
 
 export function grade(exercise: Exercise, answer: string): Grade {
-  const given = normalize(answer);
+  const keep = exercise.strictCase === true;
+  const norm = (v: string) => normalize(v, keep);
+  const given = norm(answer);
   switch (exercise.type) {
     case 'qcm':
-      return { correct: given === normalize(exercise.answer), expected: exercise.answer };
+      return { correct: given === norm(exercise.answer), expected: exercise.answer };
     case 'trous':
     case 'correction':
-      return { correct: given.length > 0 && exercise.answers.some((a) => normalize(a) === given), expected: exercise.answers[0] };
+      return { correct: given.length > 0 && exercise.answers.some((a) => norm(a) === given), expected: exercise.answers[0] };
     case 'conjugaison': {
-      const person = normalize(exercise.person);
+      const person = norm(exercise.person);
       const ok = exercise.answers.some((a) => {
-        const n = normalize(a);
+        const n = norm(a);
         return given === n || given === `${person} ${n}` || given === `${person}${n}`;
       });
       return { correct: given.length > 0 && ok, expected: exercise.answers[0] };

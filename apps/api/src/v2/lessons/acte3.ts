@@ -1,0 +1,280 @@
+import type { Lesson } from '../types.js';
+import { c, j, lesson, q, r, row, t } from './helpers.js';
+
+export const acte3: Lesson[] = [
+  lesson({
+    id: 'imparfait',
+    hook: ['Un souvenir', '« Quand j’étais petit, nous habitions près de la mer. »', 'L’imparfait plante le décor : il raconte ce qui durait, ce qui se répétait.'],
+    rule: 'L’imparfait se forme sur le radical de **nous** au présent, auquel on ajoute **-ais, -ais, -ait, -ions, -iez, -aient**. Nous finissons → je finiss**ais** ; nous prenons → je pren**ais**. Seul **être** fait exception : j’**étais**.',
+    why: 'Les terminaisons **-ais, -ait, -aient** se prononcent pareil : seul le sujet décide. Autre piège : les verbes dont le radical se termine par **i** ou **y** gardent ce **i** devant -ions et -iez (nous étud**ii**ons, vous essa**yi**ez).',
+    table: {
+      title: 'Conjuguer « parler » à l’imparfait',
+      rows: [row('je', 'parl', 'ais'), row('tu', 'parl', 'ais'), row('il, elle', 'parl', 'ait'), row('nous', 'parl', 'ions'), row('vous', 'parl', 'iez'), row('ils, elles', 'parl', 'aient')],
+    },
+    examples: [
+      ['Chaque matin, il **prenait** le bus.', 'Habitude passée : imparfait.', true],
+      ['Nous **étudiions** ensemble.', 'Radical « étudi- » + **-ions** : deux i.', true],
+      ['Il **faisait** beau ce jour-là.', 'Description : imparfait.', true],
+      ['Ils travaillaient pendant que je dormait.', 'Faute : avec « je », **dormais**.', false],
+    ],
+    pitfalls: [
+      'Les verbes en **-ier** doublent le i : nous **criions**, vous **oubliiez**.',
+      'Les verbes en **-yer** ont **yi** : nous **payions**, vous **envoyiez**.',
+      'Les verbes en -cer et -ger gardent leur cédille ou leur e devant a : je **plaçais**, il **mangeait**.',
+    ],
+    tip: 'Partez toujours de **« nous … ons »** au présent : enlevez -ons, ajoutez la terminaison. Le radical est juste à coup sûr.',
+    deeper: ['L’imparfait de politesse', 'Usage', '« Je **voulais** vous demander un service » : l’imparfait atténue une demande présente. On parle d’**imparfait de politesse** ou d’atténuation. Il évite la brutalité d’un « je veux » et se rapproche du conditionnel « je voudrais ».'],
+    ex: [
+      j('Récit', 'Autrefois, nous ___ en centre-ville.', 'habiter', 'imparfait', 'nous', 'habitions', 'Radical « habit- » + **-ions**.'),
+      j('Souvenir', 'Vous ___ souvent ce trajet ?', 'oublier', 'imparfait', 'vous', 'oubliiez', 'Radical « oubli- » + **-iez** : deux **i** se suivent.'),
+      q('Compte rendu', 'Les participants ___ attentifs pendant la présentation.', ['étaient', 'était', 'étais', 'étions'], 'étaient', '3e personne du pluriel : **-aient**.'),
+      t('Message', 'Je ___ (vouloir) vous demander un conseil.', 'vouloir, à l’imparfait', 'voulais', 'Imparfait de politesse, 1re personne : **voulais**.'),
+      c('Récit', 'Quand j’étais jeune, je lisait beaucoup et mes parents m’encourageait.', 'Quand j’étais jeune, je lisais beaucoup et mes parents m’encourageaient.', '« Je lisais » : **-ais**. « Mes parents m’encourageaient » : **-aient**.'),
+      r('Courriel', 'Je voulais savoir si vous étiez dispo jeudi.', ['souhaitais', 'disponible', 'étiez'], ['dispo', 'voulais'], 'Je souhaitais savoir si vous étiez disponible jeudi.', '« Dispo » est familier. L’imparfait de politesse « je souhaitais » est plus élégant que « je voulais ».'),
+    ],
+  }),
+
+  lesson({
+    id: 'passe-compose',
+    hook: ['Une question d’auxiliaire', '« Je suis tombé » mais « j’ai couru ».', 'Pourquoi être pour l’un et avoir pour l’autre ? Une petite liste fait toute la différence.'],
+    rule: 'Le passé composé se forme avec l’auxiliaire **avoir** ou **être** au présent, suivi du **participe passé** : j’**ai** mangé, elle **est** partie. La grande majorité des verbes utilisent **avoir**. Prennent **être** : les verbes **pronominaux** (il s’est levé) et une quinzaine de verbes de mouvement ou de changement d’état.',
+    why: 'Le choix de l’auxiliaire change l’accord du participe : avec être, il s’accorde avec le sujet ; avec avoir, il ne s’accorde presque jamais. Se tromper d’auxiliaire, c’est souvent se tromper d’accord.',
+    table: {
+      title: 'Les verbes conjugués avec être',
+      rows: [row('aller · venir', '', 'je suis allé(e)'), row('arriver · partir', '', 'il est parti'), row('entrer · sortir', '', 'elle est sortie'), row('monter · descendre', '', 'nous sommes montés'), row('naître · mourir', '', 'il est né'), row('tomber · rester · devenir', '', 'ils sont restés')],
+    },
+    examples: [
+      ['Elle **est arrivée** à 8 heures.', 'Arriver : auxiliaire être.', true],
+      ['Nous **avons terminé** le projet.', 'Terminer : auxiliaire avoir.', true],
+      ['Il **a sorti** la voiture du garage.', 'Avec un COD, sortir prend **avoir**.', true],
+      ['Je suis couru jusqu’à la gare.', 'Faute : courir se conjugue avec avoir, **j’ai couru**.', false],
+    ],
+    pitfalls: [
+      '**Monter, descendre, sortir, rentrer, passer, retourner** prennent **avoir** quand ils ont un COD : j’**ai monté** les valises.',
+      'Tous les verbes pronominaux prennent être : je **me suis** souvenu.',
+      'Être et avoir eux-mêmes se conjuguent avec avoir : j’**ai été**, j’**ai eu**.',
+    ],
+    tip: 'Retenez la « maison d’être » : on y **naît**, on y **entre**, on y **monte**, on y **reste**, on en **sort**, on en **tombe**, on y **meurt**…',
+    deeper: ['Un temps du passé… qui regarde le présent', 'Valeurs des temps', 'Le passé composé exprime une action achevée dont le résultat compte encore : « J’**ai perdu** mes clés » (je ne les ai toujours pas). À l’oral, il a presque entièrement remplacé le passé simple pour raconter.'],
+    ex: [
+      q('Message', 'Mes collègues ___ partis plus tôt.', ['sont', 'ont', 'avons', 'est'], 'sont', 'Partir se conjugue avec **être** : ils sont partis.'),
+      j('Compte rendu', 'Nous ___ la réunion à midi.', 'terminer', 'passé composé', 'nous', 'avons terminé', 'Terminer se conjugue avec **avoir** : nous avons terminé.'),
+      q('Déménagement', 'Ils ___ monté les cartons au troisième étage.', ['ont', 'sont', 'avons', 'est'], 'ont', 'Avec un COD (les cartons), monter prend **avoir**.'),
+      t('Récit', 'Elle ___ (tomber) dans l’escalier.', 'tomber, au passé composé', 'est tombée', 'Tomber prend **être**, et le participe s’accorde avec « elle ».'),
+      c('Note', 'Le stagiaire a venu ce matin et il est rangé ses affaires.', 'Le stagiaire est venu ce matin et il a rangé ses affaires.', 'Venir prend **être** ; ranger prend **avoir**.'),
+      r('Courriel', 'J’ai eu votre mail et j’ai lu le doc.', ['reçu', 'courriel', 'pris connaissance'], ['mail', 'doc'], 'J’ai bien reçu votre courriel et j’ai pris connaissance du document.', '« Mail » et « doc » sont familiers. « Prendre connaissance de » est la formule soutenue pour « lire ».'),
+    ],
+  }),
+
+  lesson({
+    id: 'forme-participe',
+    hook: ['Une lettre muette, une vraie difficulté', '« Il a pri la parole » ou « il a pris » ?', 'Le féminin révèle la lettre cachée : « prise ».'],
+    rule: 'Le participe passé se termine par **-é** pour les verbes en -er (parlé), **-i** pour la plupart des verbes en -ir (fini, parti), **-u** pour beaucoup de verbes du 3e groupe (vu, lu, voulu). Certains finissent par une **consonne muette** : **-is** (pris, mis, assis), **-it** (dit, écrit, fait), **-ert** (ouvert, offert).',
+    why: 'La consonne finale ne s’entend pas au masculin. Elle réapparaît au **féminin** : prise, dite, écrite, ouverte. C’est le seul moyen fiable de la retrouver.',
+    table: {
+      title: 'Le test du féminin',
+      rows: [row('prendre', 'pri', 's', 'une affaire prise'), row('dire', 'di', 't', 'une chose dite'), row('écrire', 'écri', 't', 'une lettre écrite'), row('mettre', 'mi', 's', 'une table mise'), row('finir', 'fin', 'i', 'une tâche finie'), row('ouvrir', 'ouv', 'ert', 'une porte ouverte')],
+    },
+    examples: [
+      ['Il a **pris** sa décision.', 'Une décision **prise** : le **s** s’entend.', true],
+      ['Elle a **conduit** toute la nuit.', 'Une voiture **conduite** : **t**.', true],
+      ['Nous avons **fini** le rapport.', 'Une tâche **finie** : pas de consonne.', true],
+      ['Il a pri le train.', 'Faute : « une place **prise** » : **pris**.', false],
+    ],
+    pitfalls: [
+      '**Inclus** prend un **s** (incluse), mais **exclu** n’en prend pas (exclue).',
+      '**Dû** porte un accent au masculin singulier uniquement : la somme **due**, les frais **dus**.',
+      'Ne confondez pas le participe **fini** et le présent **il finit** : remplacez par « vendu / il vend ».',
+    ],
+    tip: 'Mettez le participe au féminin : « une lettre écri**te** » vous dit qu’il faut écrire **écrit**.',
+    deeper: ['Inclus et exclu : un couple mal assorti', 'Curiosité', '« Inclus » et « exclu » viennent du même latin (**claudere**, fermer), mais l’histoire les a séparés : on écrit « ci-inclus » avec **s**, et « exclu » sans. De même, « reclus » prend un **s**, « conclu » n’en prend pas. Le féminin règle tout : incluse, exclue, recluse, conclue.'],
+    ex: [
+      q('Courriel', 'Nous avons ___ bonne note de votre demande.', ['pris', 'pri', 'prit', 'prie'], 'pris', 'Une note **prise** : participe en **-is**.'),
+      t('Rapport', 'Le directeur a ___ (dire) que la décision était prise.', 'dire, participe passé', 'dit', 'Une chose **dite** : participe en **-it**.'),
+      q('Facture', 'Le service est ___ dans le prix.', ['inclus', 'inclu', 'inclut', 'inclue'], 'inclus', 'Au féminin, on dit « incluse » : le masculin prend un **s**.'),
+      t('Message', 'J’ai ___ (écrire) au service client.', 'écrire, participe passé', 'écrit', 'Une lettre **écrite** : **écrit**.'),
+      c('Note', 'Il a mi les documents sur la table et a ouvri la séance.', 'Il a mis les documents sur la table et a ouvert la séance.', 'Une table **mise** : **mis**. Une séance **ouverte** : **ouvert**.'),
+      r('Courriel', 'J’ai mis le doc en pièce jointe.', ['joint', 'présent', 'courriel'], ['doc', 'mis'], 'J’ai joint le document au présent courriel.', '« Doc » est familier. « Joindre » est le verbe exact ; « le présent courriel » appartient au registre administratif.'),
+    ],
+  }),
+
+  lesson({
+    id: 'pp-etre',
+    hook: ['Une faute de politesse', '« Madame, vous êtes invité. »', 'Il manque un **e**. Avec être, le participe s’accorde avec celle ou celui dont on parle.'],
+    rule: 'Avec l’auxiliaire **être**, le participe passé s’accorde en **genre** et en **nombre** avec le **sujet** : elle est parti**e**, ils sont arrivé**s**, elles sont venu**es**. La règle vaut aussi à la voix passive : la lettre a été envoyé**e**.',
+    why: 'À l’oral, la plupart de ces accords ne s’entendent pas : « parti » et « partie » se prononcent pareil. Il faut donc toujours se demander qui est le sujet, surtout avec **vous** et **on**, qui peuvent cacher un féminin ou un pluriel.',
+    examples: [
+      ['Les candidates **sont arrivées** à l’heure.', 'Sujet féminin pluriel : **-ées**.', true],
+      ['Madame, vous êtes **attendue**.', '« Vous » de politesse adressé à une femme : féminin singulier.', true],
+      ['La décision a été **prise** hier.', 'Voix passive : accord avec « la décision ».', true],
+      ['Mes sœurs sont venu me voir.', 'Faute : sujet féminin pluriel, **venues**.', false],
+    ],
+    pitfalls: [
+      'Avec le **vous** de politesse, accordez selon la réalité : vous êtes parti (un homme), partie (une femme), partis (plusieurs).',
+      'Avec **on** signifiant « nous », l’accord au pluriel est admis : on est arrivés.',
+      'Avec **été**, c’est le participe qui suit qui s’accorde ; **été** reste invariable.',
+    ],
+    tip: 'Posez la question **« Qui est-ce qui est… ? »** : la réponse vous donne le genre et le nombre du participe.',
+    deeper: ['Pourquoi « été » ne s’accorde jamais', 'Grammaire', 'Le participe **été** est toujours conjugué avec avoir (j’**ai** été) et n’a jamais de complément d’objet. Il ne peut donc jamais s’accorder : « elles ont **été** retenues ». C’est le participe suivant, retenues, qui porte l’accord.'],
+    ex: [
+      q('Courriel', 'Les factures ont été ___ hier.', ['envoyées', 'envoyé', 'envoyés', 'envoyée'], 'envoyées', 'Voix passive : accord avec « les factures », féminin pluriel.'),
+      t('Invitation', 'Madame Diallo, vous êtes ___ (convier) à la cérémonie.', 'convier, participe passé', 'conviée', 'On s’adresse à une femme : féminin singulier.'),
+      j('Récit', 'Les deux directrices ___ en retard.', 'arriver', 'passé composé', 'elles', 'sont arrivées', 'Auxiliaire être : accord avec « elles », féminin pluriel.'),
+      q('Message', 'Ma collègue et moi sommes ___ à 18 heures.', ['parties', 'partis', 'parti', 'partie'], 'parties', 'Deux femmes : féminin pluriel.'),
+      c('Note', 'La réunion est terminé et les participantes sont reparti.', 'La réunion est terminée et les participantes sont reparties.', 'Avec être, accord avec le sujet : **terminée**, **reparties**.'),
+      r('Courriel', 'Votre demande a été vue, on s’en occupe.', ['bien été', 'traitée', 'délais'], ['vue', 'occupe'], 'Votre demande a bien été reçue et sera traitée dans les meilleurs délais.', 'Les participes « reçue » et « traitée » s’accordent avec « votre demande ». « Dans les meilleurs délais » est la formule soutenue attendue.'),
+    ],
+  }),
+
+  lesson({
+    id: 'pp-avoir',
+    hook: ['La règle qui fait peur', '« Les lettres que j’ai écrites. »', 'Pourquoi « écrites » avec avoir ? Parce que ce qu’on a écrit est placé avant le verbe.'],
+    rule: 'Avec l’auxiliaire **avoir**, le participe passé **ne s’accorde pas avec le sujet**. Il s’accorde avec le **COD** uniquement si celui-ci est **placé avant** le verbe : j’ai écrit **des lettres** (pas d’accord), **les lettres que** j’ai écrit**es** (accord), je **les** ai écrit**es** (accord).',
+    why: 'Quand on écrit le participe, on ne sait pas encore ce qui suit. Si le COD est déjà connu (placé avant), on peut accorder ; sinon, on laisse le participe invariable. C’est la logique, simple, de cette règle souvent jugée difficile.',
+    examples: [
+      ['Elle a **mangé** les fruits.', 'COD après le verbe : pas d’accord.', true],
+      ['Les fruits qu’elle a **mangés**.', '« Que » reprend « les fruits », placé avant : accord.', true],
+      ['Ces documents, je les ai **lus**.', '« Les » est COD et placé avant : accord.', true],
+      ['Elles ont parlées pendant une heure.', 'Faute : avec avoir, jamais d’accord avec le sujet : **parlé**.', false],
+    ],
+    pitfalls: [
+      'Le pronom **en** ne commande pas l’accord : des pommes, j’en ai **mangé**.',
+      'Un complément de prix, de durée ou de poids n’est pas un COD : les heures que j’ai **dormi**.',
+      'Le COD doit être placé **avant** : « Quelle robe as-tu **choisie** ? »',
+    ],
+    tip: 'Après le participe, posez **« quoi ? »** ou **« qui ? »**. Si la réponse est déjà écrite avant le verbe, accordez avec elle.',
+    deeper: ['Marot et sa règle en vers', 'Histoire de la grammaire', 'Cette règle a été importée de l’italien par le poète **Clément Marot** au XVIe siècle, qui la présentait en vers à ses élèves. Voltaire la jugeait arbitraire ; elle a pourtant traversé les siècles. Les rectifications récentes n’y ont pas touché.'],
+    ex: [
+      q('Courriel', 'Les propositions que vous avez ___ sont intéressantes.', ['faites', 'fait', 'faits', 'faite'], 'faites', '« Que » reprend « les propositions », COD placé avant : féminin pluriel.'),
+      q('Rapport', 'Nous avons ___ les résultats lundi.', ['reçu', 'reçus', 'reçues', 'reçue'], 'reçu', 'Le COD « les résultats » est après le verbe : pas d’accord.'),
+      t('Message', 'Tes photos ? Je les ai ___ (voir) hier.', 'voir, participe passé', 'vues', '« Les » reprend « tes photos », placé avant : féminin pluriel.'),
+      t('Note', 'Des erreurs ? Nous en avons ___ (trouver) trois.', 'trouver, participe passé', 'trouvé', 'Le pronom **en** ne déclenche pas l’accord.'),
+      c('Compte rendu', 'Les mesures que la direction a prise ont été appliqué.', 'Les mesures que la direction a prises ont été appliquées.', '« Prises » : COD « que » placé avant. « Appliquées » : voix passive, accord avec le sujet.'),
+      r('Courriel', 'Les papiers que vous m’avez filés, je les ai regardés.', ['documents', 'transmis', 'examinés'], ['papiers', 'filés', 'regardés'], 'J’ai examiné les documents que vous m’avez transmis.', '« Transmis » s’accorde avec « que » (les documents), masculin pluriel : la forme ne change pas. Avec le COD après « ai examiné », pas d’accord.'),
+    ],
+  }),
+
+  lesson({
+    id: 'passe-simple-er',
+    hook: ['Le temps des récits', '« Il entra, salua et s’assit. »', 'Le passé simple donne du rythme. Pour les verbes en -er, il est régulier comme une horloge.'],
+    rule: 'Au passé simple, les verbes du 1er groupe prennent **-ai, -as, -a, -âmes, -âtes, -èrent** : je parl**ai**, il parl**a**, nous parl**âmes**, ils parl**èrent**. Attention à **-ai** (passé simple) et **-ais** (imparfait), qui se ressemblent.',
+    why: 'Le passé simple n’est presque plus utilisé à l’oral, d’où des hésitations à l’écrit. La confusion la plus fréquente : écrire « il parla**t** » (avec un t) ou « je parlai**s** » à la place du passé simple.',
+    table: {
+      title: 'Conjuguer « parler » au passé simple',
+      rows: [row('je', 'parl', 'ai'), row('tu', 'parl', 'as'), row('il, elle', 'parl', 'a', 'jamais de t'), row('nous', 'parl', 'âmes', 'accent circonflexe'), row('vous', 'parl', 'âtes', 'accent circonflexe'), row('ils, elles', 'parl', 'èrent')],
+    },
+    examples: [
+      ['Il **regarda** par la fenêtre.', '3e personne : **-a**, sans t.', true],
+      ['Ils **arrivèrent** à l’aube.', 'Pluriel : **-èrent**.', true],
+      ['Nous **commençâmes** sans lui.', 'Cédille devant **a**, et accent circonflexe.', true],
+      ['Elle chantat toute la soirée.', 'Faute : **elle chanta**, sans t.', false],
+    ],
+    pitfalls: [
+      'Les verbes en -cer et -ger gardent leur cédille ou leur e : il **plaça**, nous **mangeâmes**.',
+      'Ne confondez pas **je parlai** (passé simple) et **je parlais** (imparfait).',
+      '**Aller**, bien qu’irrégulier, suit ce modèle : j’**allai**, ils **allèrent**.',
+    ],
+    tip: 'À la 3e personne du singulier, un verbe en -er au passé simple se termine toujours par un **a** seul : il chanta, elle dansa.',
+    deeper: ['Le passé simple a-t-il disparu ?', 'Usage', 'À l’oral, le passé simple a quasiment cédé sa place au passé composé dès le XVIIe siècle à Paris. Il reste pourtant bien vivant à l’écrit : romans, contes, biographies, articles de presse. Les 3es personnes (il chanta, ils chantèrent) restent de loin les plus employées.'],
+    ex: [
+      j('Récit', 'Le directeur ___ son projet aux actionnaires.', 'présenter', 'passé simple', 'il', 'présenta', '1er groupe, 3e personne du singulier : **-a**, sans t.'),
+      j('Récit', 'Ils ___ tard dans la nuit.', 'rentrer', 'passé simple', 'ils', 'rentrèrent', '1er groupe, 3e personne du pluriel : **-èrent**.'),
+      q('Conte', 'Le roi ___ son fils auprès de lui.', ['appela', 'appelat', 'appelas', 'appelait'], 'appela', '3e personne du singulier : **-a**, sans t.'),
+      t('Biographie', 'Elle ___ (commencer) sa carrière à vingt ans.', 'commencer, au passé simple', 'commença', 'Cédille devant **a** : elle commença.'),
+      c('Récit', 'Ils mangèrent puis il se levat et partat.', 'Ils mangèrent puis il se leva et partit.', '« Il se leva » : -a sans t. Partir est du 3e groupe : **il partit**.'),
+      r('Récit', 'Il est arrivé, il a dit bonjour et il s’est assis.', ['arriva', 'salua', 'assit'], ['est arrivé', 'bonjour'], 'Il arriva, salua l’assemblée et s’assit.', 'Le passé simple donne un rythme littéraire ; « saluer l’assemblée » remplace « dire bonjour ».'),
+    ],
+  }),
+
+  lesson({
+    id: 'passe-simple-autres',
+    hook: ['Trois voyelles à retenir', '« Il prit, il voulut, il vint. »', 'Hors des verbes en -er, le passé simple se construit sur **i**, **u** ou **in**.'],
+    rule: 'Les verbes des 2e et 3e groupes prennent au passé simple des terminaisons en **-is** (je finis, il prit), en **-us** (je voulus, il courut) ou en **-ins** (je vins, il tint). Les terminaisons sont **-s, -s, -t, -mes, -tes, -rent**, avec un accent circonflexe à « nous » et « vous » (nous finîmes, vous voulûtes, ils vinrent).',
+    why: 'Le type de voyelle n’est pas prévisible depuis l’infinitif : « voir » donne il **vit**, « vouloir » il **voulut**. Il faut s’appuyer sur le participe passé, qui donne souvent la bonne voyelle (pris → il prit, voulu → il voulut), et apprendre les exceptions.',
+    table: {
+      title: 'Les trois familles',
+      rows: [row('finir', 'il fin', 'it', 'en i'), row('prendre', 'il pr', 'it', 'en i'), row('vouloir', 'il voul', 'ut', 'en u'), row('être', 'il f', 'ut', 'en u'), row('venir', 'il v', 'int', 'en in'), row('tenir', 'ils t', 'inrent', 'en in')],
+    },
+    examples: [
+      ['Il **fit** une pause.', 'Faire → il fit.', true],
+      ['Nous **fûmes** surpris.', 'Être : accent circonflexe à nous et vous.', true],
+      ['Elles **vinrent** ensemble.', 'Venir : famille en **-in**.', true],
+      ['Il vena nous voir.', 'Faute : venir fait **il vint**.', false],
+    ],
+    pitfalls: [
+      'Le participe guide souvent, mais pas toujours : **vu** donne il **vit**, **né** donne il **naquit**.',
+      'L’accent circonflexe se place à **nous** et **vous** : nous **prîmes**, vous **eûtes**.',
+      'Avoir fait **il eut** (sans accent) ; ne pas confondre avec le subjonctif **qu’il eût**.',
+    ],
+    tip: 'Pensez au participe passé : **pris** → il prit, **lu** → il lut, **couru** → il courut. Et retenez les rebelles : il vit, il fit, il naquit, il vint.',
+    deeper: ['« Il naquit », « il mourut », « il vécut »', 'Biographie', 'Les biographies et les notices encyclopédiques emploient volontiers le passé simple : « Molière naquit à Paris en 1622 et mourut en 1673. » Ces trois verbes, naître (il naquit), mourir (il mourut) et vivre (il vécut), sont à connaître par cœur.'],
+    ex: [
+      j('Biographie', 'Victor Hugo ___ en 1802.', 'naître', 'passé simple', 'il', 'naquit', 'Forme irrégulière : **il naquit**.'),
+      j('Récit', 'Ils ___ la nouvelle avec joie.', 'recevoir', 'passé simple', 'ils', 'reçurent', 'Famille en **u** : ils reçurent, avec une cédille.'),
+      q('Récit', 'Soudain, elle ___ un bruit étrange.', ['entendit', 'entenda', 'entendut', 'entendat'], 'entendit', 'Entendre suit la famille en **i** : elle entendit.'),
+      t('Récit', 'Nous ___ (être) les premiers arrivés.', 'être, au passé simple', 'fûmes', 'Être au passé simple : nous **fûmes**, avec un accent circonflexe.'),
+      c('Conte', 'Le loup venit et prena le chemin le plus court.', 'Le loup vint et prit le chemin le plus court.', 'Venir : **il vint**. Prendre : **il prit**.'),
+      r('Biographie', 'Il est né en 1622 et il a écrit plein de pièces.', ['naquit', 'écrivit', 'nombreuses'], ['plein', 'est né'], 'Il naquit en 1622 et écrivit de nombreuses pièces.', 'Le passé simple convient à la biographie. « Plein de » est familier : « de nombreuses ».'),
+    ],
+  }),
+
+  lesson({
+    id: 'plus-que-parfait',
+    hook: ['Le passé du passé', '« Quand je suis arrivé, la réunion avait commencé. »', 'Deux moments passés : le plus-que-parfait indique celui qui s’est produit en premier.'],
+    rule: 'Le plus-que-parfait se forme avec l’auxiliaire **avoir** ou **être à l’imparfait**, suivi du participe passé : j’**avais** fini, elle **était** partie. Il exprime une action **antérieure** à une autre action passée.',
+    why: 'Sans lui, la chronologie devient confuse : « Il m’a dit qu’il a fini » mélange les époques. Le plus-que-parfait place clairement l’action dans un passé plus lointain : « Il m’a dit qu’il **avait fini** ».',
+    table: {
+      title: 'Finir et partir au plus-que-parfait',
+      rows: [row('j’', 'avais ', 'fini'), row('tu', 'avais ', 'fini'), row('nous', 'avions ', 'fini'), row('je', 'étais ', 'parti(e)'), row('vous', 'étiez ', 'parti(e)s'), row('ils', 'étaient ', 'partis')],
+    },
+    examples: [
+      ['Il **avait plu** toute la nuit.', 'Action antérieure au récit.', true],
+      ['Elle m’a dit qu’elle **avait reçu** le colis.', 'Discours rapporté au passé : plus-que-parfait.', true],
+      ['Si j’**avais su**, je serais venu.', 'Après « si », l’hypothèse passée se met au plus-que-parfait.', true],
+      ['Il m’a confirmé qu’il a envoyé le dossier hier.', 'Mieux : « qu’il **avait envoyé** le dossier la veille ».', false],
+    ],
+    pitfalls: [
+      'Les règles d’accord du participe restent celles du passé composé : elles étaient parti**es**.',
+      'Au discours rapporté, **hier** devient **la veille** et **demain** devient **le lendemain**.',
+      'Après **si**, jamais de conditionnel : si j’**avais** su (et non « si j’aurais su »).',
+    ],
+    tip: 'Si vous pouvez ajouter **« déjà, auparavant »**, c’est que l’action est antérieure : le plus-que-parfait s’impose.',
+    deeper: ['Le passé antérieur, son cousin littéraire', 'Valeurs des temps', 'Dans un récit au passé simple, l’antériorité immédiate s’exprime avec le **passé antérieur** : « Dès qu’il **eut fini**, il sortit. » Il se forme avec l’auxiliaire au passé simple. Il est rare à l’oral, mais fréquent en littérature après **quand, dès que, lorsque, après que**.'],
+    ex: [
+      j('Compte rendu', 'Quand je suis arrivé, ils ___ la réunion.', 'commencer', 'plus-que-parfait', 'ils', 'avaient commencé', 'Action antérieure : auxiliaire avoir à l’imparfait.'),
+      j('Récit', 'Elle ___ avant la fin du spectacle.', 'partir', 'plus-que-parfait', 'elle', 'était partie', 'Partir prend être : **était partie**, accordé au féminin.'),
+      q('Message', 'Si tu m’___ prévenu, je serais venu.', ['avais', 'aurais', 'as', 'avait'], 'avais', 'Après « si », hypothèse passée : plus-que-parfait, jamais de conditionnel.'),
+      t('Courriel', 'Le client m’a dit qu’il ___ (recevoir) la facture.', 'recevoir, au plus-que-parfait', 'avait reçu', 'Discours rapporté au passé : plus-que-parfait.'),
+      c('Note', 'Si j’aurais su, j’aurais réservé plus tôt.', 'Si j’avais su, j’aurais réservé plus tôt.', 'Après « si », on emploie le plus-que-parfait : **si j’avais su**.'),
+      r('Courriel', 'Il m’a dit qu’il a envoyé le colis hier.', ['indiqué', 'avait expédié', 'veille'], ['hier', 'a envoyé'], 'Il m’a indiqué qu’il avait expédié le colis la veille.', 'Au discours rapporté, le passé composé devient plus-que-parfait et « hier » devient **la veille**.'),
+    ],
+  }),
+
+  lesson({
+    id: 'imparfait-passe-simple',
+    hook: ['Le décor et l’action', '« Il pleuvait. Soudain, la porte s’ouvrit. »', 'L’imparfait peint le fond du tableau ; le passé simple fait surgir l’événement.'],
+    rule: 'Dans un récit au passé, l’**imparfait** sert au **décor** : descriptions, habitudes, actions en cours (il pleuvait, elle lisait). Le **passé simple** sert aux **actions** ponctuelles et successives qui font avancer l’histoire (la porte s’ouvrit, il entra).',
+    why: 'Les deux temps se complètent. Tout mettre à l’imparfait donne un récit sans action ; tout au passé simple, un récit sans relief. Les terminaisons **-ai** et **-ais** à la 1re personne prêtent en plus à confusion.',
+    examples: [
+      ['Je **lisais** quand le téléphone **sonna**.', 'Action en cours (imparfait) interrompue par un événement (passé simple).', true],
+      ['Chaque été, nous **allions** à la mer.', 'Habitude : imparfait.', true],
+      ['Il **ouvrit** la lettre, la **lut** et **sourit**.', 'Actions successives : passé simple.', true],
+      ['Soudain, il entrait dans la pièce.', 'Maladroit : « soudain » appelle une action ponctuelle, **il entra**.', false],
+    ],
+    pitfalls: [
+      '**Soudain, tout à coup, ce jour-là** appellent le passé simple.',
+      '**Chaque jour, souvent, d’habitude, toujours** appellent l’imparfait.',
+      'À la 1re personne, distinguez **je chantai** (passé simple) de **je chantais** (imparfait) en passant à « il » : il chanta / il chantait.',
+    ],
+    tip: 'Demandez-vous si l’action fait **avancer** l’histoire (passé simple) ou si elle **décrit** la situation (imparfait).',
+    deeper: ['L’imparfait de rupture', 'Stylistique', 'Certains écrivains et journalistes emploient l’imparfait pour un événement ponctuel : « Le lendemain, il **mourait** à Paris. » C’est un effet de style, appelé **imparfait de rupture** ou **imparfait narratif**, qui ralentit le temps sur l’événement. Il s’emploie surtout en fin de récit.'],
+    ex: [
+      q('Récit', 'Il faisait nuit quand nous ___ au village.', ['arrivâmes', 'arrivions', 'arriverions', 'arrivons'], 'arrivâmes', 'Événement ponctuel sur un décor à l’imparfait : passé simple.'),
+      q('Souvenir', 'Chaque matin, elle ___ son café sur la terrasse.', ['buvait', 'but', 'boira', 'bu'], 'buvait', 'Habitude : imparfait.'),
+      t('Récit', 'Tout à coup, l’orage ___ (éclater).', 'éclater, temps du récit', 'éclata', '« Tout à coup » annonce une action ponctuelle : passé simple.'),
+      t('Récit', 'Le ciel ___ (être) gris et le vent soufflait fort.', 'être, temps de la description', 'était', 'Description : imparfait.'),
+      c('Récit', 'Ce jour-là, il se levait tôt, prenait son sac et partait sans un mot.', 'Ce jour-là, il se leva tôt, prit son sac et partit sans un mot.', '« Ce jour-là » introduit une suite d’actions ponctuelles : passé simple.'),
+      r('Récit', 'Il pleuvait et d’un coup quelqu’un a frappé à la porte.', ['soudain', 'frappa', 'pleuvait'], ['d’un coup', 'a frappé'], 'Il pleuvait quand, soudain, quelqu’un frappa à la porte.', '« D’un coup » est familier : **soudain**. Le passé simple « frappa » marque l’événement sur le décor à l’imparfait.'),
+    ],
+  }),
+];

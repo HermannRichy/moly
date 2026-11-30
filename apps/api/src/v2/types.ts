@@ -7,6 +7,8 @@ type Base = {
   /** Mise en situation affichée au-dessus de la phrase (« Courriel à un client »). */
   situation?: string;
   explanation: string;
+  /** Vrai quand les majuscules comptent dans la correction (leçon sur les majuscules). */
+  strictCase?: boolean;
 };
 
 export type QcmExercise = Base & {

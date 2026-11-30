@@ -10,7 +10,12 @@ import { schema } from '../src/db/schema.js';
 import { ECONOMY } from '../src/v2/config.js';
 import { CURRICULUM } from '../src/v2/curriculum.js';
 import { grade, normalize } from '../src/v2/grading.js';
+import { acte1 } from '../src/v2/lessons/acte1.js';
+import { acte2 } from '../src/v2/lessons/acte2.js';
 import { WRITTEN_LESSONS } from '../src/v2/lessons/index.js';
+
+/** Les règles de jeu se testent sur un parcours réduit : seules « a ou à » et « présent en -er » sont publiées. */
+const GAME_LESSONS = [...acte1, ...acte2];
 import type { Exercise } from '../src/v2/types.js';
 
 const ALL = new Map(WRITTEN_LESSONS.flatMap((l) => l.exercises).map((e) => [e.id, e]));
@@ -30,6 +35,8 @@ function setup() {
     deleteIdentity: async () => {},
     now: () => now,
     random: () => 0.3,
+    lessonsV2: GAME_LESSONS,
+    isAdmin: async (id) => id === 'user-admin',
   });
   const call = async (path: string, init: { method?: string; token?: string; body?: unknown } = {}) => {
     const res = await app.request(path, {
@@ -155,9 +162,16 @@ test('les erreurs alimentent la mémoire et reviennent en révision le lendemain
   assert.equal(stats.body.categories[0].total, 6);
   assert.equal(stats.body.categories[0].correct, 5);
   assert.equal(stats.body.weak[0].lessonId, 'a-ou-a');
+  const planned = await call('/v2/reviews');
+  assert.equal(planned.body.due.length, 0);
+  assert.equal(planned.body.upcoming[0].lessonId, 'a-ou-a');
+  assert.equal(planned.body.upcoming[0].inDays, 1);
 
   nextDay();
   assert.equal((await call('/v2/me')).body.reviews.due, 1);
+  const due = await call('/v2/reviews');
+  assert.equal(due.body.due[0].lessonId, 'a-ou-a');
+  assert.equal(due.body.due[0].step, 0);
   const review = await play({ kind: 'review' });
   assert.equal(review.started.exercises[0].id, failedId);
   assert.equal(review.started.stepCost, 1);
@@ -318,4 +332,43 @@ test('règles de jeu : quêtes, révisions espacées, montées et descentes de l
   assert.equal(levelOf(0).title, 'Apprenti');
   assert.equal(levelOf(3200).title, 'Académicien');
   assert.equal(levelOf(3200).needed, null);
+});
+
+test('administration : réservée aux admins, modification bloc par bloc, statut et retour à l’original', async () => {
+  const { call, play } = setup();
+  assert.equal((await call('/v2/admin/me')).body.admin, false);
+  assert.equal((await call('/v2/admin/lessons')).status, 403);
+  assert.equal((await call('/v2/admin/me', { token: 'user-admin' })).body.admin, true);
+
+  await play({ kind: 'lesson', lessonId: 'a-ou-a' }, [0]);
+  const list = await call('/v2/admin/lessons', { token: 'user-admin' });
+  assert.equal(list.status, 200);
+  assert.equal(list.body.acts.length, 8);
+  const row = list.body.acts[0].lessons.find((l: any) => l.id === 'a-ou-a');
+  assert.equal(row.status, 'published');
+  assert.equal(row.answers, 6);
+  assert.equal(list.body.acts[0].lessons.find((l: any) => l.id === 'natures-de-mots').status, 'missing');
+
+  const detail = await call('/v2/admin/lessons/a-ou-a', { token: 'user-admin' });
+  assert.equal(detail.body.lesson.exercises[0].answer, 'a');
+  assert.equal(detail.body.stats.exercises.length, 6);
+
+  const edited = { ...detail.body.lesson, tip: 'Remplacez par « avait » : si ça marche, pas d’accent.' };
+  const saved = await call('/v2/admin/lessons/a-ou-a', { method: 'PUT', token: 'user-admin', body: edited });
+  assert.equal(saved.status, 200, JSON.stringify(saved.body));
+  assert.equal(saved.body.edited, true);
+  assert.equal((await call('/v2/lessons/a-ou-a')).body.tip, edited.tip);
+
+  const broken = { ...edited, exercises: edited.exercises.map((e: any, i: number) => (i === 0 ? { ...e, answer: 'absente' } : e)) };
+  const refused = await call('/v2/admin/lessons/a-ou-a', { method: 'PUT', token: 'user-admin', body: broken });
+  assert.equal(refused.status, 400);
+  assert.ok(refused.body.problems[0].includes('Exercice 1'));
+
+  assert.equal((await call('/v2/admin/lessons/a-ou-a/status', { method: 'PATCH', token: 'user-admin', body: { status: 'draft' } })).body.status, 'draft');
+  assert.equal((await call('/v2/lessons/a-ou-a')).status, 404);
+  await call('/v2/admin/lessons/a-ou-a/status', { method: 'PATCH', token: 'user-admin', body: { status: 'published' } });
+
+  const reset = await call('/v2/admin/lessons/a-ou-a/reset', { method: 'POST', token: 'user-admin' });
+  assert.equal(reset.body.edited, false);
+  assert.notEqual(reset.body.lesson.tip, edited.tip);
 });

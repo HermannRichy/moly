@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Cost } from '@/components/game';
 import { TabBar } from '@/components/TabBar';
 import { Body, Button, Card, Display, Heading, Label, Medal, ProgressBar } from '@/components/ui';
-import type { Stats } from '@/lib/v2';
+import type { ReviewItem, ReviewPlan, Stats } from '@/lib/v2';
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BLUE } from '@/theme/tokens';
@@ -17,11 +17,15 @@ export default function Revisions() {
   const { me, api, expressions } = useGame();
   const insets = useSafeAreaInsets();
   const [stats, setStats] = useState<Stats | null>(null);
+  const [plan, setPlan] = useState<ReviewPlan | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       api<Stats>('/v2/stats')
         .then(setStats)
+        .catch(() => {});
+      api<ReviewPlan>('/v2/reviews')
+        .then(setPlan)
         .catch(() => {});
     }, [api]),
   );
@@ -62,6 +66,28 @@ export default function Revisions() {
           ) : null}
         </View>
 
+        {plan && plan.due.length > 0 ? (
+          <View style={{ gap: 10 }}>
+            <Label>Aujourd’hui</Label>
+            {plan.due.map((item) => (
+              <ReviewRow key={item.lessonId} item={item} steps={plan.steps} />
+            ))}
+          </View>
+        ) : null}
+
+        {plan && plan.upcoming.length > 0 ? (
+          <View style={{ gap: 10 }}>
+            <Label>À venir</Label>
+            {plan.upcoming.map((item) => (
+              <ReviewRow key={item.lessonId} item={item} steps={plan.steps} />
+            ))}
+          </View>
+        ) : null}
+
+        {plan && plan.due.length === 0 && plan.upcoming.length === 0 ? (
+          <Body color={t.muted}>Vos erreurs apparaîtront ici : chaque notion ratée revient le lendemain, puis à J+3, J+7, J+14 et J+30 tant que vous la réussissez.</Body>
+        ) : null}
+
         {stats && stats.weak.length > 0 ? (
           <View style={{ gap: 10 }}>
             <Label>Points faibles</Label>
@@ -72,10 +98,10 @@ export default function Revisions() {
                     <Body size={16} weight="semibold" style={{ flex: 1 }}>
                       {w.title}
                     </Body>
-                    <Body size={14} weight="semibold" color={t.muted}>{`${Math.round(w.rate * 100)} %`}</Body>
+                    <Body size={14} weight="semibold" color={t.muted}>{`${w.rate} %`}</Body>
                     <IconChevronRight size={20} color={t.muted} />
                   </View>
-                  <ProgressBar value={Math.round(w.rate * 100)} max={100} />
+                  <ProgressBar value={w.rate} max={100} />
                 </Card>
               </Pressable>
             ))}
@@ -93,10 +119,10 @@ export default function Revisions() {
                       {c.category}
                     </Body>
                     <Body size={14} color={t.muted}>
-                      {c.total > 0 ? `${Math.round(c.rate * 100)} %` : '—'}
+                      {c.total > 0 ? `${c.rate} %` : '—'}
                     </Body>
                   </View>
-                  <ProgressBar value={Math.round(c.rate * 100)} max={100} />
+                  <ProgressBar value={c.rate} max={100} />
                 </View>
               ))}
             </Card>
@@ -120,5 +146,46 @@ export default function Revisions() {
       </ScrollView>
       <TabBar active="revisions" />
     </View>
+  );
+}
+
+function when(inDays: number): string {
+  if (inDays <= 0) return 'Aujourd’hui';
+  if (inDays === 1) return 'Demain';
+  return `Dans ${inDays} jours`;
+}
+
+/** Une notion à revoir : titre, prochain passage et progression sur les cinq étapes (J+1 … J+30). */
+function ReviewRow({ item, steps }: { item: ReviewItem; steps: number[] }) {
+  const { t } = useTheme();
+  const due = item.inDays <= 0;
+  return (
+    <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/lecon/[id]', params: { id: item.lessonId } })}>
+      <Card radius={22} style={{ padding: 16, gap: 10 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Body size={13} weight="semibold" color={t.muted}>
+              {item.category}
+            </Body>
+            <Body size={16} weight="semibold">
+              {item.title}
+            </Body>
+          </View>
+          <View style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12, backgroundColor: due ? BLUE : t.soft }}>
+            <Body size={13} weight="semibold" color={due ? '#FFFFFF' : t.ink}>
+              {when(item.inDays)}
+            </Body>
+          </View>
+        </View>
+        <View accessibilityLabel={`Étape ${item.step + 1} sur ${steps.length}`} style={{ flexDirection: 'row', gap: 6 }}>
+          {steps.map((d, i) => (
+            <View key={d} style={{ flex: 1, gap: 4 }}>
+              <View style={{ height: 6, borderRadius: 3, backgroundColor: i < item.step ? BLUE : i === item.step ? (due ? BLUE : t.ink) : t.soft, opacity: i === item.step && !due ? 0.5 : 1 }} />
+              <Body size={11} color={i <= item.step ? t.ink : t.dim} style={{ textAlign: 'center' }}>{`J+${d}`}</Body>
+            </View>
+          ))}
+        </View>
+      </Card>
+    </Pressable>
   );
 }

@@ -21,6 +21,8 @@ export type Deps = {
   random?: () => number;
   /** Pour les tests : leçons v2 à importer. */
   lessonsV2?: LessonV2[];
+  /** Vrai pour les comptes administrateurs du contenu. */
+  isAdmin?: (userId: string) => Promise<boolean>;
 };
 
 type Env = { Variables: { userId: string } };
@@ -40,7 +42,7 @@ const completion = z.object({
   day: z.string(),
 });
 
-export function createApp({ db, authenticate, deleteIdentity, now = () => new Date(), random, lessonsV2 }: Deps) {
+export function createApp({ db, authenticate, deleteIdentity, now = () => new Date(), random, lessonsV2, isAdmin }: Deps) {
   const app = new Hono<Env>();
   let ready: Promise<void> | null = null;
 
@@ -184,7 +186,7 @@ export function createApp({ db, authenticate, deleteIdentity, now = () => new Da
     await db.delete(savedExpressions).where(eq(savedExpressions.userId, userId));
     await db.delete(users).where(eq(users.id, userId));
   };
-  app.route('/v2', createV2({ db, authenticate, deleteIdentity, deleteLegacy, now, random, lessons: lessonsV2 }));
+  app.route('/v2', createV2({ db, authenticate, deleteIdentity, deleteLegacy, now, random, lessons: lessonsV2, isAdmin }));
 
   return app;
 }

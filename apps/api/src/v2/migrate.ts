@@ -9,7 +9,7 @@ import type { Lesson } from './types.js';
 export type Db = PgDatabase<any, any>;
 
 /** À incrémenter à chaque modification des leçons rédigées, pour les réimporter. */
-export const CONTENT_V2_VERSION = '1';
+export const CONTENT_V2_VERSION = '2';
 
 const STATEMENTS = [
   `create table if not exists meta (key text primary key, value text not null)`,

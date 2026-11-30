@@ -33,6 +33,7 @@ restent en place pour l'app actuellement publiée.
 - `apps/api/src/v2/curriculum.ts` : le parcours en 8 actes.
 - `apps/api/src/v2/lessons/` : les leçons rédigées, importées en base ; incrémenter
   `CONTENT_V2_VERSION` dans `apps/api/src/v2/migrate.ts` après une modification.
+- Administration du contenu (dans l’app, onglet Profil) : réservée aux comptes dont la métadonnée publique Clerk vaut `{"role": "admin"}` (ou listés dans la variable `ADMIN_USER_IDS`, séparés par des virgules). Statuts : brouillon, à valider, validée, publiée ; seules les leçons publiées sont visibles des joueurs. Une leçon modifiée n’est plus écrasée par l’import automatique.
 
 ## Publication
 

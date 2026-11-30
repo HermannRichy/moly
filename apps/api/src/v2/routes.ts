@@ -1,6 +1,8 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 
+import { createAdmin } from './admin.js';
+import { WRITTEN_LESSONS } from './lessons/index.js';
 import type { Db } from './migrate.js';
 import { ensureV2 } from './migrate.js';
 import { createService, deletePlayerData, GameError } from './service.js';
@@ -17,6 +19,8 @@ export type V2Deps = {
   random?: () => number;
   /** Pour les tests : leçons à importer à la place des leçons rédigées. */
   lessons?: Lesson[];
+  /** Vrai pour les comptes autorisés à modifier le contenu. */
+  isAdmin?: (userId: string) => Promise<boolean>;
 };
 
 type Env = { Variables: { userId: string } };
@@ -39,7 +43,7 @@ const start = z.discriminatedUnion('kind', [
 
 const reply = z.object({ exerciseId: z.string().min(1), answer: z.string().max(500) });
 
-export function createV2({ db, authenticate, deleteIdentity, deleteLegacy, now = () => new Date(), random = Math.random, lessons }: V2Deps) {
+export function createV2({ db, authenticate, deleteIdentity, deleteLegacy, now = () => new Date(), random = Math.random, lessons, isAdmin = async () => false }: V2Deps) {
   const app = new Hono<Env>();
   const service = createService(db, now, random);
   let ready: Promise<void> | null = null;
@@ -96,6 +100,8 @@ export function createV2({ db, authenticate, deleteIdentity, deleteLegacy, now =
 
   app.get('/league', async (c) => c.json(await service.league(c.get('userId'))));
   app.get('/stats', async (c) => c.json(await service.stats(c.get('userId'))));
+  app.route('/admin', createAdmin({ db, isAdmin, source: lessons ?? WRITTEN_LESSONS }));
+  app.get('/reviews', async (c) => c.json(await service.reviews(c.get('userId'))));
   app.get('/expressions', async (c) => c.json({ expressions: await service.expressionsWithSaved(c.get('userId')) }));
 
   return app;

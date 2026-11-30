@@ -21,6 +21,8 @@ type GameContextValue = {
   toggleExpression: (id: string) => Promise<void>;
   /** Scène à jouer : la première « current » du parcours. */
   currentScene: Scene | null;
+  /** Compte autorisé à modifier le contenu. */
+  isAdmin: boolean;
 };
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -41,6 +43,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
   const [acts, setActs] = useState<Act[]>([]);
   const [expressions, setExpressions] = useState<Expression[]>([]);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   // Clerk peut fournir une nouvelle fonction à chaque rendu : on la garde dans une référence.
   const tokenRef = useRef(getToken);
@@ -68,6 +71,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setActs(catalog.acts);
       setExpressions(list.expressions);
       setError(null);
+      api<{ admin: boolean }>('/v2/admin/me')
+        .then((r) => setIsAdmin(r.admin))
+        .catch(() => setIsAdmin(false));
     } catch (e) {
       setError(e instanceof ApiError && e.code === 'network' ? 'Connexion impossible. Vérifiez votre réseau.' : 'Le chargement a échoué.');
     } finally {
@@ -81,6 +87,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       setMe(null);
       setActs([]);
       setExpressions([]);
+      setIsAdmin(false);
       setLoaded(true);
       return;
     }
@@ -100,6 +107,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       refresh,
       setMe,
       currentScene,
+      isAdmin,
       updateProfile: async (patch) => {
         if (me) setMe({ ...me, ...patch });
         setMe(await api<Me>('/v2/me', { method: 'PATCH', body: patch }));
@@ -123,7 +131,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
         }
       },
     };
-  }, [loaded, error, me, acts, expressions, api, refresh]);
+  }, [loaded, error, me, acts, expressions, api, refresh, isAdmin]);
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
 }

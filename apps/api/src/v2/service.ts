@@ -745,6 +745,32 @@ export function createService(db: Db, now: () => Date, random: () => number = Ma
     };
   }
 
+  /** Planning de révision espacée : notions du jour et à venir, avec leur étape (J+1, J+3…). */
+  async function reviews(userId: string) {
+    const { today: day } = await loadPlayer(userId);
+    const items = await db.select().from(reviewItems).where(eq(reviewItems.userId, userId)).orderBy(asc(reviewItems.dueDay));
+    const steps = ECONOMY.reviewIntervals;
+    const list = items.map((item) => {
+      const found = findScene(item.lessonId);
+      return {
+        lessonId: item.lessonId,
+        title: found ? `${found.scene.lead} ${found.scene.main}` : item.lessonId,
+        category: found?.scene.category ?? 'Grammaire',
+        dueDay: item.dueDay,
+        inDays: Math.max(0, daysBetween(day, item.dueDay)),
+        step: Math.min(item.box, steps.length - 1),
+        lapses: item.lapses,
+      };
+    });
+    return {
+      today: day,
+      steps,
+      due: list.filter((i) => i.dueDay <= day),
+      upcoming: list.filter((i) => i.dueDay > day),
+      perSession: ECONOMY.review.notions,
+    };
+  }
+
   async function expressionsWithSaved(userId: string) {
     const rows = await db.select().from(expressionsTable).orderBy(asc(expressionsTable.position));
     const saved = new Set(
@@ -765,6 +791,7 @@ export function createService(db: Db, now: () => Date, random: () => number = Ma
     adReward,
     league,
     stats,
+    reviews,
     updateProfile,
     expressionsWithSaved,
     today,

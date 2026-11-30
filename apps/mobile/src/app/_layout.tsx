@@ -63,6 +63,8 @@ function Shell() {
         <Stack.Screen name="resultat" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="serie" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="coffre" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="admin/index" />
+        <Stack.Screen name="admin/[id]" />
       </Stack>
     </>
   );
