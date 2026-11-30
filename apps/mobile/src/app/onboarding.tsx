@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Body, Button, Card, CircleButton, Coq, Display, Dots, Grain, Heading, Medal } from '@/components/ui';
+import { Body, Button, Card, CircleButton, Moliere, Display, Dots, Grain, Heading, Medal } from '@/components/ui';
 import { formatTime } from '@/lib/dates';
 import { useGame } from '@/store/Game';
 
@@ -189,7 +189,7 @@ function Promise() {
             </Display>
           </View>
         ))}
-        <Coq size={118} style={{ position: 'absolute', right: 0, bottom: -8 }} />
+        <Moliere size={118} style={{ position: 'absolute', right: 0, bottom: -8 }} />
       </View>
       <View style={{ gap: 12, marginTop: 18 }}>
         <Heading lead="Cinq minutes par jour pour un français" main="irréprochable" />

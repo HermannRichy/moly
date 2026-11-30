@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Cost, Counters, GEM, WeekStrip } from '@/components/game';
 import { TabBar } from '@/components/TabBar';
-import { Avatar, Body, Card, CircleButton, Coq, Display, Grain, Label, ProgressBar } from '@/components/ui';
+import { Avatar, Body, Card, CircleButton, Moliere, Display, Grain, Label, ProgressBar } from '@/components/ui';
 import { dayOfYear } from '@/lib/dates';
 import { buzz, playSound } from '@/lib/feedback';
 import { useGame } from '@/store/Game';
@@ -83,7 +83,7 @@ export default function Accueil() {
 
         {currentScene ? (
           <Animated.View entering={FadeInDown.delay(90).duration(380)} style={{ height: 214 }}>
-            <Coq size={104} style={{ position: 'absolute', right: 14, top: 0 }} />
+            <Moliere size={104} style={{ position: 'absolute', right: 14, top: 0 }} />
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={`Commencer la leçon : ${currentScene.title.lead} ${currentScene.title.main}`}
@@ -111,7 +111,7 @@ export default function Accueil() {
           </Animated.View>
         ) : (
           <Card style={{ padding: 20, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <Coq size={72} mood="proud" />
+            <Moliere size={72} mood="proud" />
             <Body style={{ flex: 1 }}>Toutes les leçons disponibles sont terminées. Les prochaines arrivent bientôt.</Body>
           </Card>
         )}

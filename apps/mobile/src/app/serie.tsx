@@ -6,7 +6,7 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withSequence, withS
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ICE, WeekStrip } from '@/components/game';
-import { Body, Button, Card, Coq, Display, Heading, Stage } from '@/components/ui';
+import { Body, Button, Card, Moliere, Display, Heading, Stage } from '@/components/ui';
 import { playSound } from '@/lib/feedback';
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -39,7 +39,7 @@ export default function Serie() {
             {String(count)}
           </Display>
         </Animated.View>
-        <Coq size={96} mood="proud" style={{ position: 'absolute', right: 22, bottom: 30 }} />
+        <Moliere halo size={96} mood="proud" style={{ position: 'absolute', right: 22, bottom: 30 }} />
       </Stage>
       <View style={{ flex: 1, paddingHorizontal: 24, paddingBottom: insets.bottom + 16, gap: 14 }}>
         <Heading main={count > 1 ? `${count} jours de série !` : 'Série lancée !'} size={42} center />

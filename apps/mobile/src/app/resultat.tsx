@@ -6,7 +6,7 @@ import Animated, { BounceIn, Easing, FadeInDown, useAnimatedStyle, useSharedValu
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GEM } from '@/components/game';
-import { Body, Button, Coq, Display, Heading, ProgressBar, Stage, Tile } from '@/components/ui';
+import { Body, Button, Moliere, Display, Heading, ProgressBar, Stage, Tile } from '@/components/ui';
 import { playSound } from '@/lib/feedback';
 import type { Outcome } from '@/lib/v2';
 import { useGame } from '@/store/Game';
@@ -82,7 +82,7 @@ export default function Resultat() {
           </View>
         )}
         <Animated.View entering={BounceIn.delay(120).duration(700)} style={{ position: 'absolute', left: 0, right: 0, bottom: 12, alignItems: 'center' }}>
-          <Coq size={Math.min(200, Math.round(stage * 0.66))} mood={failedChallenge ? 'kind' : outcome.percent === 100 ? 'proud' : 'happy'} />
+          <Moliere halo size={Math.min(200, Math.round(stage * 0.66))} mood={failedChallenge ? 'kind' : outcome.percent === 100 ? 'cheer' : 'happy'} />
         </Animated.View>
       </Stage>
 

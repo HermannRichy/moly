@@ -16,15 +16,12 @@ import Svg, { Path } from 'react-native-svg';
 
 import { buzz, playSound } from '@/lib/feedback';
 import { useTheme } from '@/theme/ThemeProvider';
+
+import { Moliere, type Mood } from './moliere/Moliere';
 import { BLUE, BLUE_DARK, fonts } from '@/theme/tokens';
 
 const GRAIN = require('@/assets/images/grain.png');
-const COQ = {
-  happy: require('@/assets/images/coq-happy.png'),
-  proud: require('@/assets/images/coq-proud.png'),
-  kind: require('@/assets/images/coq-kind.png'),
-};
-export type Mood = keyof typeof COQ;
+export type { Mood };
 
 /** Titre en Robinco. */
 export function Display({ size = 40, color, style, ...rest }: TextProps & { size?: number; color?: string }) {
@@ -131,26 +128,19 @@ export function Stage({ height, children }: { height: number; children?: ReactNo
   );
 }
 
-export function Coq({ size, mood = 'happy', style }: { size: number; mood?: Mood; style?: StyleProp<ViewStyle> }) {
-  return (
-    <View pointerEvents="none" style={style}>
-      <Image source={COQ[mood]} style={{ width: size, height: Math.round(size * 1.075) }} />
-    </View>
-  );
-}
+export { Moliere } from './moliere/Moliere';
 
-/** Tête du coq dans un médaillon rond. */
-export function Medal({ size, mood = 'happy', bg = BLUE }: { size: number; mood?: Mood; bg?: string }) {
-  const w = Math.round(size * 1.5);
-  const h = Math.round(w * 1.075);
+/** Le petit Molière en buste, dans un médaillon rond. */
+export function Medal({ size, mood = 'happy', bg = BLUE, animated = false }: { size: number; mood?: Mood; bg?: string; animated?: boolean }) {
+  const w = Math.round(size * 1.3);
   return (
     <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', backgroundColor: bg }}>
-      <Image source={COQ[mood]} style={{ position: 'absolute', left: (size - w) / 2, top: Math.round(size / 2 - 0.4 * h), width: w, height: h }} />
+      <Moliere size={w} mood={mood} animated={animated} style={{ position: 'absolute', left: (size - w) / 2, top: Math.round(size / 2 - 0.64 * w) }} />
     </View>
   );
 }
 
-/** Photo du compte, ou le coq quand il n'y en a pas. */
+/** Photo du compte, ou le petit Molière quand il n'y en a pas. */
 export function Avatar({ size, uri, bg }: { size: number; uri?: string | null; bg?: string }) {
   if (!uri) return <Medal size={size} bg={bg} />;
   return <Image source={{ uri }} accessibilityIgnoresInvertColors style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: bg ?? BLUE }} />;

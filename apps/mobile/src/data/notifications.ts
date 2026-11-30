@@ -7,7 +7,7 @@ export type NotificationState = 'rappel' | 'relance' | 'serieEnDanger' | 'serieP
 export const notificationTexts: Record<NotificationState, { title: string; body: string }[]> = {
   rappel: [
     { title: 'Votre leçon du jour vous attend', body: 'Trois minutes suffisent pour une règle de plus.' },
-    { title: 'Un instant pour la langue', body: 'Votre leçon est prête, et le coq aussi.' },
+    { title: 'Un instant pour la langue', body: 'Votre leçon est prête, et le petit Molière aussi.' },
     { title: "L'expression du jour est arrivée", body: 'Venez la découvrir et la glisser dans votre prochaine phrase.' },
   ],
   relance: [
@@ -16,7 +16,7 @@ export const notificationTexts: Record<NotificationState, { title: string; body:
   ],
   serieEnDanger: [
     { title: 'Votre série de {serie} jours est en péril', body: 'Une courte leçon avant minuit suffit à la préserver.' },
-    { title: 'Ne laissez pas filer {serie} jours', body: 'Le coq veille, mais il ne peut pas répondre à votre place.' },
+    { title: 'Ne laissez pas filer {serie} jours', body: 'Le petit Molière veille, mais il ne peut pas répondre à votre place.' },
   ],
   seriePerdue: [
     { title: 'La série est rompue, pas votre élan', body: 'Reprenez dès aujourd’hui : un jour suffit pour repartir.' },

@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
 import { TabBar } from '@/components/TabBar';
-import { Body, Coq, Display, Heading } from '@/components/ui';
+import { Body, Moliere, Display, Heading } from '@/components/ui';
 import { Cost } from '@/components/game';
 import { buzz } from '@/lib/feedback';
 import type { Act as ApiAct, Scene as ApiScene, SceneState } from '@/lib/v2';
@@ -254,7 +254,7 @@ function SceneNode({ scene, width, onPress }: { scene: Scene; width: number; onP
       </Pressable>
       {current ? (
         <Animated.View pointerEvents="none" style={[{ position: 'absolute', left: cx - 44, top: cy - size / 2 - 72 }, coqStyle]}>
-          <Coq size={88} />
+          <Moliere size={88} />
         </Animated.View>
       ) : null}
       <View

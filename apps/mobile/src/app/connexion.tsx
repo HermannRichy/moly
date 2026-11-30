@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Body, Button, Coq, Display, Stage } from '@/components/ui';
+import { Body, Button, Moliere, Display, Stage } from '@/components/ui';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts } from '@/theme/tokens';
 
@@ -20,7 +20,7 @@ export default function Connexion() {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const stage = Math.min(470, Math.round(height * 0.54));
-  const coq = Math.min(250, Math.round(stage * 0.53));
+  const mascot = Math.min(250, Math.round(stage * 0.53));
 
   // Dans Expo Go, la connexion passe par une feuille navigateur ouverte par Clerk.
   const signIn = async (strategy: 'oauth_google' | 'oauth_apple') => {
@@ -50,7 +50,7 @@ export default function Connexion() {
           style={{ position: 'absolute', left: 0, right: 0, top: insets.top + 36, textAlign: 'center', letterSpacing: 7 }}>
           MOLY
         </Display>
-        <Coq size={coq} style={{ position: 'absolute', left: 0, right: 0, bottom: 16, alignItems: 'center' }} />
+        <Moliere halo size={mascot} style={{ position: 'absolute', left: 0, right: 0, bottom: 16, alignItems: 'center' }} />
         <View
           style={{
             position: 'absolute',

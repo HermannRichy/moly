@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import { Battery, GEM } from '@/components/game';
 import { Option, Sheet } from '@/components/Sheet';
-import { Body, Card, Coq, Display } from '@/components/ui';
+import { Body, Card, Moliere, Display } from '@/components/ui';
 import { buzz, playSound } from '@/lib/feedback';
 import { ApiError, formatDuration, type Me } from '@/lib/v2';
 import { useGame } from '@/store/Game';
@@ -54,7 +54,7 @@ export default function Energie() {
   return (
     <Sheet lead="Votre" main="énergie">
       <Card style={{ padding: 22, alignItems: 'center', gap: 10 }}>
-        <Coq size={90} mood={value === 0 ? 'kind' : 'happy'} />
+        <Moliere size={90} mood={value === 0 ? 'sleepy' : 'happy'} />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <IconBoltFilled size={34} color={BLUE} />
           <Display size={56} accessibilityLabel={`${value} points d’énergie sur ${max}`}>

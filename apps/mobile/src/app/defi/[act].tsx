@@ -8,7 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { Cost, GEM } from '@/components/game';
 import { SessionRunner } from '@/components/SessionRunner';
-import { Body, Button, Coq, Display, Heading, Stage } from '@/components/ui';
+import { Body, Button, Moliere, Display, Heading, Stage } from '@/components/ui';
 import { playSound } from '@/lib/feedback';
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -62,7 +62,7 @@ export default function ChallengeScreen() {
             {target?.name ?? ''}
           </Display>
         </Animated.View>
-        <Coq size={104} style={{ position: 'absolute', left: 0, right: 0, bottom: 26, alignItems: 'center' }} />
+        <Moliere halo size={104} style={{ position: 'absolute', left: 0, right: 0, bottom: 26, alignItems: 'center' }} />
       </Stage>
       <View style={{ flex: 1, paddingHorizontal: 24, paddingBottom: insets.bottom + 16, gap: 14 }}>
         <Heading lead="Défi" main="de fin d’acte" size={40} center />
