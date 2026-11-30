@@ -1,30 +1,21 @@
 import { type AudioPlayer, createAudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 
-const bonne = require('@/assets/sounds/bonne.wav');
-const erreur = require('@/assets/sounds/erreur.wav');
-const touche = require('@/assets/sounds/touche.wav');
-const fin = require('@/assets/sounds/fin.wav');
-const niveau = require('@/assets/sounds/niveau.wav');
-
-/**
- * Les 13 moments sonores de l'app. Tant que les sons d'Openverse ne sont pas intégrés,
- * les nouveaux moments réutilisent le son généré le plus proche.
- */
+/** Les 13 moments sonores de l'app, tirés d'Openverse (crédits dans src/data/credits.ts). */
 const SOURCES = {
-  bonne,
-  erreur,
-  touche,
-  fin,
-  niveau,
-  combo: bonne,
-  serie: niveau,
-  coffre: niveau,
-  gemmes: bonne,
-  achat: touche,
-  defi: fin,
-  defiRate: erreur,
-  rideau: touche,
+  bonne: require('@/assets/sounds/bonne.mp3'),
+  erreur: require('@/assets/sounds/erreur.mp3'),
+  touche: require('@/assets/sounds/touche.mp3'),
+  fin: require('@/assets/sounds/fin.mp3'),
+  niveau: require('@/assets/sounds/niveau.mp3'),
+  combo: require('@/assets/sounds/combo.mp3'),
+  serie: require('@/assets/sounds/serie.mp3'),
+  coffre: require('@/assets/sounds/coffre.mp3'),
+  gemmes: require('@/assets/sounds/gemmes.mp3'),
+  achat: require('@/assets/sounds/achat.mp3'),
+  defi: require('@/assets/sounds/defi.mp3'),
+  defiRate: require('@/assets/sounds/defiRate.mp3'),
+  rideau: require('@/assets/sounds/rideau.mp3'),
 };
 export type SoundName = keyof typeof SOURCES;
 
