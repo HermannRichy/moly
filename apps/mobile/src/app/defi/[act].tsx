@@ -9,6 +9,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Cost, GEM } from '@/components/game';
 import { SessionRunner } from '@/components/SessionRunner';
 import { Body, Button, Coq, Display, Heading, Stage } from '@/components/ui';
+import { playSound } from '@/lib/feedback';
 import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts } from '@/theme/tokens';
@@ -19,8 +20,9 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 function Curtain({ side, width, height }: { side: 'left' | 'right'; width: number; height: number }) {
   const shift = useSharedValue(0);
   useEffect(() => {
+    if (side === 'left') playSound('rideau');
     shift.value = withDelay(250, withTiming(1, { duration: 900, easing: Easing.out(Easing.cubic) }));
-  }, [shift]);
+  }, [shift, side]);
   const style = useAnimatedStyle(() => ({ transform: [{ translateX: (side === 'left' ? -1 : 1) * shift.value * width * 0.22 }] }));
   const w = width * 0.36;
   const d = side === 'left' ? `M0 0H${w}C${w - 8} ${height * 0.3} ${w - 30} ${height * 0.6} ${w - 6} ${height}H0Z` : `M${w} 0H0C8 ${height * 0.3} 30 ${height * 0.6} 6 ${height}H${w}Z`;

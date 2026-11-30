@@ -33,7 +33,7 @@ export default function Energie() {
     try {
       await buy(item);
       buzz('success');
-      playSound('niveau');
+      playSound('achat');
       if (lacking > 0 && router.canGoBack()) router.back();
     } catch (e) {
       buzz('error');

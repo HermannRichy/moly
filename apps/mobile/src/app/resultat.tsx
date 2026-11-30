@@ -36,7 +36,7 @@ export default function Resultat() {
 
   const [shownXp, setShownXp] = useState(0);
   useEffect(() => {
-    playSound(failedChallenge ? 'erreur' : 'fin');
+    playSound(failedChallenge ? 'defiRate' : outcome.kind === 'challenge' ? 'defi' : 'fin');
     const levelTimer = outcome.newLevel ? setTimeout(() => playSound('niveau'), 1100) : undefined;
     let i = 0;
     const counter = setInterval(() => {

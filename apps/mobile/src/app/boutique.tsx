@@ -22,7 +22,7 @@ export default function Boutique() {
     try {
       await buy(item);
       buzz('success');
-      playSound('niveau');
+      playSound('achat');
       setMessage('Achat effectué.');
     } catch (e) {
       buzz('error');

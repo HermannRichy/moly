@@ -19,7 +19,7 @@ export default function Serie() {
   const flicker = useSharedValue(1);
 
   useEffect(() => {
-    playSound('niveau');
+    playSound('serie');
     scale.value = withSpring(1, { damping: 7, stiffness: 120 });
     flicker.value = withSequence(withTiming(1.12, { duration: 260, easing: Easing.out(Easing.quad) }), withTiming(1, { duration: 320 }));
   }, [scale, flicker]);

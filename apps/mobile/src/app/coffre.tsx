@@ -35,7 +35,8 @@ export default function Coffre() {
     try {
       const reward = await claim(next.key);
       buzz('success');
-      playSound('niveau');
+      playSound('coffre');
+      if (reward.gems > 0) setTimeout(() => playSound('gemmes'), 450);
       setOpened({ label: next.label, reward });
     } catch {
       buzz('error');

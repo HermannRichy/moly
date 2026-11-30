@@ -34,7 +34,7 @@ export default function Accueil() {
     try {
       await claim(key);
       buzz('success');
-      playSound('niveau');
+      playSound('gemmes');
     } catch {
       buzz('error');
     } finally {

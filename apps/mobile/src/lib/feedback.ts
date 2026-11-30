@@ -1,12 +1,30 @@
 import { type AudioPlayer, createAudioPlayer } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 
+const bonne = require('@/assets/sounds/bonne.wav');
+const erreur = require('@/assets/sounds/erreur.wav');
+const touche = require('@/assets/sounds/touche.wav');
+const fin = require('@/assets/sounds/fin.wav');
+const niveau = require('@/assets/sounds/niveau.wav');
+
+/**
+ * Les 13 moments sonores de l'app. Tant que les sons d'Openverse ne sont pas intégrés,
+ * les nouveaux moments réutilisent le son généré le plus proche.
+ */
 const SOURCES = {
-  bonne: require('@/assets/sounds/bonne.wav'),
-  erreur: require('@/assets/sounds/erreur.wav'),
-  touche: require('@/assets/sounds/touche.wav'),
-  fin: require('@/assets/sounds/fin.wav'),
-  niveau: require('@/assets/sounds/niveau.wav'),
+  bonne,
+  erreur,
+  touche,
+  fin,
+  niveau,
+  combo: bonne,
+  serie: niveau,
+  coffre: niveau,
+  gemmes: bonne,
+  achat: touche,
+  defi: fin,
+  defiRate: erreur,
+  rideau: touche,
 };
 export type SoundName = keyof typeof SOURCES;
 

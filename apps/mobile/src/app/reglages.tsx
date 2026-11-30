@@ -1,5 +1,6 @@
 import { useAuth } from '@clerk/expo';
 import { IconArrowLeft, IconMinus, IconPlus } from '@tabler/icons-react-native';
+import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, Switch, Text, View } from 'react-native';
@@ -170,6 +171,10 @@ export default function Reglages() {
             </Body>
           </Pressable>
         </Card>
+
+        <Pressable accessibilityRole="link" accessibilityLabel="Crédits et licences" onPress={() => router.push('/credits')} hitSlop={8} style={{ alignSelf: 'center', marginTop: 18, paddingVertical: 6 }}>
+          <Body size={12} color={t.dim}>{`MOLY ${Constants.expoConfig?.version ?? ''} · Licences`}</Body>
+        </Pressable>
       </ScrollView>
     </View>
   );

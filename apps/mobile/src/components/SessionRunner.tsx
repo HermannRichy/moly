@@ -125,6 +125,7 @@ export function SessionRunner({ kind, lessonId, act }: Props) {
       buzz(r.correct ? 'success' : 'error');
       playSound(r.correct ? 'bonne' : 'erreur');
       if (r.comboBonus > 0) {
+        setTimeout(() => playSound('combo'), 350);
         setToast(r.comboBonus);
         setTimeout(() => setToast(null), 2600);
       }
