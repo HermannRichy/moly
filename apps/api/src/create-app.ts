@@ -6,6 +6,10 @@ import { z } from 'zod';
 import { CONTENT_VERSION, type Db, ensureSchema } from './db/migrate.js';
 import { expressions, lessonResults, lessons, savedExpressions, users } from './db/schema.js';
 import { badgesOf, isPlausibleDay, nextStreak, XP_PER_ANSWER } from './logic.js';
+import { createV2 } from './v2/routes.js';
+import { ensureV2 } from './v2/migrate.js';
+import { deletePlayerData } from './v2/service.js';
+import type { Lesson as LessonV2 } from './v2/types.js';
 
 export type Deps = {
   db: Db;
@@ -14,6 +18,9 @@ export type Deps = {
   /** Supprime le compte chez le fournisseur d'identité. */
   deleteIdentity: (userId: string) => Promise<void>;
   now?: () => Date;
+  random?: () => number;
+  /** Pour les tests : leçons v2 à importer. */
+  lessonsV2?: LessonV2[];
 };
 
 type Env = { Variables: { userId: string } };
@@ -33,7 +40,7 @@ const completion = z.object({
   day: z.string(),
 });
 
-export function createApp({ db, authenticate, deleteIdentity, now = () => new Date() }: Deps) {
+export function createApp({ db, authenticate, deleteIdentity, now = () => new Date(), random, lessonsV2 }: Deps) {
   const app = new Hono<Env>();
   let ready: Promise<void> | null = null;
 
@@ -113,6 +120,9 @@ export function createApp({ db, authenticate, deleteIdentity, now = () => new Da
     await db.delete(lessonResults).where(eq(lessonResults.userId, userId));
     await db.delete(savedExpressions).where(eq(savedExpressions.userId, userId));
     await db.delete(users).where(eq(users.id, userId));
+    // Les tables de la v2 peuvent ne pas exister encore si seule la v1 a été appelée.
+    await ensureV2(db, lessonsV2, lessonsV2 ? `test-${lessonsV2.length}` : undefined);
+    await deletePlayerData(db, userId);
     return c.json({ ok: true });
   });
 
@@ -168,6 +178,13 @@ export function createApp({ db, authenticate, deleteIdentity, now = () => new Da
     }
     return c.json(await loadState(userId));
   });
+
+  const deleteLegacy = async (userId: string) => {
+    await db.delete(lessonResults).where(eq(lessonResults.userId, userId));
+    await db.delete(savedExpressions).where(eq(savedExpressions.userId, userId));
+    await db.delete(users).where(eq(users.id, userId));
+  };
+  app.route('/v2', createV2({ db, authenticate, deleteIdentity, deleteLegacy, now, random, lessons: lessonsV2 }));
 
   return app;
 }

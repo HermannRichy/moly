@@ -24,6 +24,16 @@ pnpm test           # lance les tests de l'API
 Les tables sont créées et le contenu importé au premier appel de l'API ; pour réimporter
 le contenu après une modification, incrémenter `CONTENT_VERSION` dans `apps/api/src/db/migrate.ts`.
 
+## API v2 (jeu)
+
+Les routes `/v2` portent le nouveau format de leçon et la gamification ; les routes `/v1`
+restent en place pour l'app actuellement publiée.
+
+- `apps/api/src/v2/config.ts` : réglages de l'économie (énergie, gemmes, gels, XP, quêtes, ligues).
+- `apps/api/src/v2/curriculum.ts` : le parcours en 8 actes.
+- `apps/api/src/v2/lessons/` : les leçons rédigées, importées en base ; incrémenter
+  `CONTENT_V2_VERSION` dans `apps/api/src/v2/migrate.ts` après une modification.
+
 ## Publication
 
 Chaque push sur `main` publie une mise à jour Expo (`apps/mobile/.eas/workflows/publier.yml`).
