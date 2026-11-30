@@ -664,6 +664,9 @@ export function createService(db: Db, now: () => Date, random: () => number = Ma
     const kinds = new Map(week.map((d) => [d.day, d.kind]));
     const saved = await db.select({ id: savedExpressions.expressionId }).from(savedExpressions).where(eq(savedExpressions.userId, userId));
     const streakAlive = player.lastLessonDay === day || player.lastLessonDay === addDays(day, -1);
+    const [{ due }] = rowsOf<{ due: number }>(
+      await db.execute(sql`select count(*)::int as due from review_items where user_id = ${userId} and due_day <= ${day}`),
+    );
     return {
       name: player.name,
       onboarded: player.onboarded,
@@ -696,6 +699,7 @@ export function createService(db: Db, now: () => Date, random: () => number = Ma
       quests,
       pendingRewards: pending,
       savedExpressions: saved.map((s) => s.id),
+      reviews: { due },
       shop: {
         energy_10: ECONOMY.shop.energy_10.price,
         energy_full: ECONOMY.shop.energy_full.price,

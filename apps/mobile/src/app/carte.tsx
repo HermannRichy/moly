@@ -1,4 +1,4 @@
-import { IconCheck, IconLockFilled, IconRoute, IconStarFilled } from '@tabler/icons-react-native';
+import { IconCheck, IconClockHour4, IconLockFilled, IconRoute, IconStarFilled, IconTrophyFilled } from '@tabler/icons-react-native';
 import { router } from 'expo-router';
 import { type ComponentRef, useEffect, useMemo, useRef } from 'react';
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from 'react-native';
@@ -8,10 +8,10 @@ import Svg, { Path } from 'react-native-svg';
 
 import { TabBar } from '@/components/TabBar';
 import { Body, Coq, Display, Heading } from '@/components/ui';
-import { actTitle, SCENES_PER_ACT } from '@/data/actes';
-import type { Lesson } from '@/data/lessons';
+import { Cost } from '@/components/game';
 import { buzz } from '@/lib/feedback';
-import { useApp } from '@/store/AppState';
+import type { Act as ApiAct, Scene as ApiScene, SceneState } from '@/lib/v2';
+import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BLUE, BLUE_DARK, fonts } from '@/theme/tokens';
 
@@ -21,9 +21,10 @@ const SPACING = 112;
 const ACT_BOTTOM = 96;
 const X_PATTERN = [0.64, 0.36, 0.62, 0.34, 0.62, 0.36];
 
-type SceneState = 'done' | 'perfect' | 'current' | 'locked';
-type Scene = { lesson: Lesson; index: number; cx: number; cy: number; state: SceneState };
-type Act = { index: number; top: number; scenes: Scene[]; done: number; locked: boolean };
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+
+type Scene = { scene: ApiScene; index: number; cx: number; cy: number; state: SceneState };
+type Act = { act: ApiAct; top: number; scenes: Scene[]; done: number; locked: boolean; challenge: { cx: number; cy: number } };
 
 function curve(x1: number, y1: number, x2: number, y2: number): string {
   const my = (y1 + y2) / 2;
@@ -32,45 +33,38 @@ function curve(x1: number, y1: number, x2: number, y2: number): string {
 
 export default function Carte() {
   const { t } = useTheme();
-  const { data, lessons } = useApp();
+  const { acts: catalog } = useGame();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
 
-  const { acts, height, currentY, doneCount } = useMemo(() => {
-    const firstOpen = lessons.findIndex((lesson) => !data.completed.includes(lesson.id));
-    const currentIndex = firstOpen === -1 ? lessons.length : firstOpen;
+  const { acts, height, currentY, doneCount, total } = useMemo(() => {
     const out: Act[] = [];
     let y = 0;
     let focus = 0;
-    for (let start = 0; start < lessons.length; start += SCENES_PER_ACT) {
-      const group = lessons.slice(start, start + SCENES_PER_ACT);
+    let index = 0;
+    for (const act of catalog) {
       const top = y;
-      const scenes = group.map((lesson, i): Scene => {
-        const index = start + i;
-        const completed = data.completed.includes(lesson.id);
-        const state: SceneState = completed
-          ? data.perfect.includes(lesson.id)
-            ? 'perfect'
-            : 'done'
-          : index === currentIndex
-            ? 'current'
-            : 'locked';
+      const scenes = act.scenes.map((scene, i): Scene => {
         const cy = top + ACT_HEIGHT + FIRST_OFFSET + i * SPACING;
-        if (state === 'current') focus = cy;
-        return { lesson, index, cx: Math.round(X_PATTERN[i % X_PATTERN.length] * width), cy, state };
+        if (scene.state === 'current') focus = cy;
+        return { scene, index: index++, cx: Math.round(X_PATTERN[i % X_PATTERN.length] * width), cy, state: scene.state };
       });
+      const challenge = { cx: Math.round(width / 2), cy: top + ACT_HEIGHT + FIRST_OFFSET + act.scenes.length * SPACING };
+      if (act.challenge.state === 'ready' && focus === 0) focus = challenge.cy;
       out.push({
-        index: start / SCENES_PER_ACT,
+        act,
         top,
         scenes,
-        done: scenes.filter((scene) => scene.state === 'done' || scene.state === 'perfect').length,
-        locked: start > currentIndex,
+        done: scenes.filter((s) => s.state === 'done' || s.state === 'perfect').length,
+        locked: !act.unlocked,
+        challenge,
       });
-      y = top + ACT_HEIGHT + FIRST_OFFSET + (group.length - 1) * SPACING + ACT_BOTTOM;
+      y = challenge.cy + ACT_BOTTOM;
     }
-    return { acts: out, height: y, currentY: focus, doneCount: lessons.filter((lesson) => data.completed.includes(lesson.id)).length };
-  }, [lessons, data.completed, data.perfect, width]);
+    const all = out.flatMap((a) => a.scenes);
+    return { acts: out, height: y, currentY: focus, doneCount: all.filter((s) => s.state === 'done' || s.state === 'perfect').length, total: all.length };
+  }, [catalog, width]);
 
   // Au premier affichage, on amène la scène à jouer au milieu de l'écran.
   useEffect(() => {
@@ -79,12 +73,20 @@ export default function Carte() {
   }, [currentY]);
 
   const open = (scene: Scene) => {
-    if (scene.state === 'locked') {
+    if (scene.state === 'locked' || scene.state === 'soon') {
       buzz('error');
       return;
     }
     buzz('light');
-    router.push({ pathname: '/lecon/[id]', params: { id: scene.lesson.id } });
+    router.push({ pathname: '/lecon/[id]', params: { id: scene.scene.id } });
+  };
+  const openChallenge = (act: Act) => {
+    if (act.act.challenge.state === 'locked') {
+      buzz('error');
+      return;
+    }
+    buzz('light');
+    router.push({ pathname: '/defi/[act]', params: { act: String(act.act.number) } });
   };
 
   return (
@@ -93,11 +95,11 @@ export default function Carte() {
         <View style={{ paddingHorizontal: 24, marginBottom: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Heading lead="Votre" main="parcours" size={38} />
           <View
-            accessibilityLabel={`${doneCount} scènes terminées sur ${lessons.length}`}
+            accessibilityLabel={`${doneCount} scènes terminées sur ${total}`}
             style={{ height: 44, paddingLeft: 12, paddingRight: 16, borderRadius: 22, backgroundColor: t.invBg, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
             <IconRoute size={22} color={t.invBlue} />
             <Display size={24} color={t.invFg}>
-              {doneCount} / {lessons.length}
+              {doneCount} / {total}
             </Display>
           </View>
         </View>
@@ -105,13 +107,13 @@ export default function Carte() {
         <View style={{ height }}>
           <Svg width={width} height={height} style={{ position: 'absolute', left: 0, top: 0 }}>
             {acts.flatMap((act) =>
-              act.scenes.map((scene, i) => {
-                const prev = act.scenes[i - 1];
-                const reached = scene.state !== 'locked';
+              [...act.scenes, { scene: { id: `defi-${act.act.number}` }, cx: act.challenge.cx, cy: act.challenge.cy, state: act.act.challenge.state === 'locked' ? 'locked' : 'done' } as Scene].map((scene, i, list) => {
+                const prev = list[i - 1];
+                const reached = scene.state !== 'locked' && scene.state !== 'soon';
                 const d = prev ? curve(prev.cx, prev.cy, scene.cx, scene.cy) : curve(scene.cx, act.top + ACT_HEIGHT, scene.cx, scene.cy);
                 return (
                   <Path
-                    key={scene.lesson.id}
+                    key={scene.scene.id}
                     d={d}
                     fill="none"
                     stroke={reached ? BLUE : t.dim}
@@ -126,9 +128,9 @@ export default function Carte() {
           </Svg>
 
           {acts.map((act) => {
-            const title = actTitle(act.index);
+            const title = { numeral: ROMAN[act.act.number - 1] ?? String(act.act.number), name: act.act.name };
             return (
-              <View key={`acte-${act.index}`}>
+              <View key={`acte-${act.act.number}`}>
                 <View
                   accessibilityRole="header"
                   accessibilityLabel={`Acte ${title.numeral}, ${title.name}${act.locked ? ', verrouillé' : `, ${act.done} scènes sur ${act.scenes.length}`}`}
@@ -170,8 +172,9 @@ export default function Carte() {
                   )}
                 </View>
                 {act.scenes.map((scene) => (
-                  <SceneNode key={scene.lesson.id} scene={scene} width={width} onPress={() => open(scene)} />
+                  <SceneNode key={scene.scene.id} scene={scene} width={width} onPress={() => open(scene)} />
                 ))}
+                <ChallengeNode act={act} onPress={() => openChallenge(act)} />
               </View>
             );
           })}
@@ -184,14 +187,15 @@ export default function Carte() {
 
 function SceneNode({ scene, width, onPress }: { scene: Scene; width: number; onPress: () => void }) {
   const { t } = useTheme();
-  const { lesson, index, cx, cy, state } = scene;
+  const { scene: lesson, index, cx, cy, state } = scene;
   const current = state === 'current';
-  const locked = state === 'locked';
+  const soon = state === 'soon';
+  const locked = state === 'locked' || soon;
   const size = current ? 96 : 72;
   const finished = state === 'done' || state === 'perfect';
   const face = finished ? BLUE : current ? t.card : t.soft;
   const edge = locked ? t.edge : BLUE_DARK;
-  const title = `${lesson.titleLead} ${lesson.titleMain}`;
+  const title = `${lesson.title.lead} ${lesson.title.main}`;
   const onRight = cx < width / 2;
   const labelWidth = Math.min(160, (onRight ? width - cx : cx) - size / 2 - 30);
 
@@ -218,7 +222,7 @@ function SceneNode({ scene, width, onPress }: { scene: Scene; width: number; onP
       ) : null}
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`Scène ${index + 1}, ${title}, ${locked ? 'verrouillée' : current ? 'à jouer' : state === 'perfect' ? 'terminée sans faute' : 'terminée'}`}
+        accessibilityLabel={`Scène ${index + 1}, ${title}, ${soon ? 'bientôt disponible' : locked ? 'verrouillée' : current ? 'à jouer' : state === 'perfect' ? 'terminée sans faute' : 'terminée'}`}
         accessibilityState={{ disabled: locked }}
         onPress={onPress}
         style={{ position: 'absolute', left: cx - size / 2, top: cy - size / 2, width: size, height: size + 7 }}>
@@ -229,8 +233,9 @@ function SceneNode({ scene, width, onPress }: { scene: Scene; width: number; onP
                 flex: 1,
                 borderRadius: size / 2,
                 backgroundColor: face,
-                borderWidth: current ? 5 : 0,
-                borderColor: BLUE,
+                borderWidth: current ? 5 : soon ? 2 : 0,
+                borderStyle: soon ? 'dashed' : 'solid',
+                borderColor: soon ? t.dim : BLUE,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
@@ -241,7 +246,8 @@ function SceneNode({ scene, width, onPress }: { scene: Scene; width: number; onP
                   {String(index + 1)}
                 </Display>
               ) : null}
-              {locked ? <IconLockFilled size={26} color={t.muted} /> : null}
+              {state === 'locked' ? <IconLockFilled size={26} color={t.muted} /> : null}
+              {soon ? <IconClockHour4 size={26} color={t.muted} /> : null}
             </View>
           </View>
         )}
@@ -261,8 +267,8 @@ function SceneNode({ scene, width, onPress }: { scene: Scene; width: number; onP
             : { alignItems: onRight ? 'flex-start' : 'flex-end' },
         ]}>
         <Body size={13} weight="semibold" color={current ? t.invMuted : t.muted}>
-          Scène {index + 1}
-          {current ? ` · ${lesson.minutes} min` : ''}
+          {soon ? 'Bientôt' : `Scène ${index + 1}`}
+          {current && lesson.minutes ? ` · ${lesson.minutes} min` : ''}
         </Body>
         <Body
           size={15}
@@ -272,6 +278,46 @@ function SceneNode({ scene, width, onPress }: { scene: Scene; width: number; onP
           style={{ lineHeight: 19, textAlign: current || onRight ? 'left' : 'right' }}>
           {title}
         </Body>
+      </View>
+    </>
+  );
+}
+
+function ChallengeNode({ act, onPress }: { act: Act; onPress: () => void }) {
+  const { t } = useTheme();
+  const { cx, cy } = act.challenge;
+  const state = act.act.challenge.state;
+  const size = 84;
+  const face = state === 'passed' ? BLUE : state === 'ready' ? t.invBg : t.soft;
+  const fg = state === 'passed' ? '#FFFFFF' : state === 'ready' ? t.invBlue : t.muted;
+  return (
+    <>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Défi de fin d’acte ${ROMAN[act.act.number - 1] ?? act.act.number}, ${state === 'passed' ? 'réussi' : state === 'ready' ? 'disponible' : 'verrouillé'}`}
+        accessibilityState={{ disabled: state === 'locked' }}
+        onPress={onPress}
+        style={{ position: 'absolute', left: cx - size / 2, top: cy - size / 2, width: size, height: size + 7, transform: [{ rotate: '45deg' }] }}>
+        {({ pressed }) => (
+          <View style={{ flex: 1, borderRadius: 24, backgroundColor: state === 'locked' ? t.edge : BLUE_DARK, paddingBottom: pressed && state !== 'locked' ? 2 : 7, marginTop: pressed && state !== 'locked' ? 5 : 0 }}>
+            <View style={{ flex: 1, borderRadius: 24, backgroundColor: face, alignItems: 'center', justifyContent: 'center' }}>
+              <View style={{ transform: [{ rotate: '-45deg' }] }}>
+                {state === 'locked' ? <IconLockFilled size={28} color={fg} /> : <IconTrophyFilled size={32} color={fg} />}
+              </View>
+            </View>
+          </View>
+        )}
+      </Pressable>
+      <View pointerEvents="none" style={{ position: 'absolute', left: cx + size / 2 + 18, top: cy - 24, width: 140 }}>
+        <Body size={13} weight="semibold" color={t.muted}>
+          Défi de l’acte
+        </Body>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Body size={15} weight="semibold" color={state === 'locked' ? t.muted : t.ink}>
+            {state === 'passed' ? 'Réussi' : `${act.act.challenge.questions} questions`}
+          </Body>
+          {state === 'ready' ? <Cost value={act.act.challenge.energyCost} /> : null}
+        </View>
       </View>
     </>
   );

@@ -1,41 +1,43 @@
-import { IconHome, IconMap2, IconPlus, IconRepeat, IconUser } from '@tabler/icons-react-native';
+import { IconHome, IconMap2, IconPlus, IconRepeat, IconTrophy, IconUser } from '@tabler/icons-react-native';
 import { BlurView } from 'expo-blur';
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { nextLesson, useApp } from '@/store/AppState';
 import { buzz } from '@/lib/feedback';
+import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BLUE } from '@/theme/tokens';
 
 import { Card } from './ui';
 
-export type TabName = 'accueil' | 'carte' | 'revisions' | 'profil';
+export type TabName = 'accueil' | 'carte' | 'ligue' | 'revisions' | 'profil';
 
 const TABS = [
   { name: 'accueil', label: 'Accueil', icon: IconHome },
   { name: 'carte', label: 'Carte', icon: IconMap2 },
+  { name: 'ligue', label: 'Ligue', icon: IconTrophy },
   { name: 'revisions', label: 'Révisions', icon: IconRepeat },
   { name: 'profil', label: 'Profil', icon: IconUser },
 ] as const;
 
-/** Barre flottante : trois onglets, et le « + » en verre accolé à droite. */
+/** Barre flottante : cinq onglets, et le « + » en verre accolé à droite. */
 export function TabBar({ active }: { active: TabName }) {
   const { t } = useTheme();
-  const { data, lessons } = useApp();
+  const { currentScene } = useGame();
   const insets = useSafeAreaInsets();
   const startLesson = () => {
     buzz('light');
-    router.push({ pathname: '/lecon/[id]', params: { id: nextLesson(data, lessons).id } });
+    if (currentScene) router.push({ pathname: '/lecon/[id]', params: { id: currentScene.id } });
+    else router.push('/carte');
   };
 
   return (
     <View
       pointerEvents="box-none"
       style={{ position: 'absolute', left: 0, right: 0, bottom: Math.max(insets.bottom, 16) + 8, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8 }}>
-      <Card radius={32} style={{ width: 240, height: 64, padding: 8, flexDirection: 'row', justifyContent: 'space-between' }}>
+      <Card radius={32} style={{ width: 276, height: 64, padding: 8, flexDirection: 'row', justifyContent: 'space-between' }}>
         {TABS.map(({ name, label, icon: IconCmp }) => {
           const on = name === active;
           return (

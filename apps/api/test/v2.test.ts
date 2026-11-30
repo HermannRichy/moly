@@ -157,6 +157,7 @@ test('les erreurs alimentent la mémoire et reviennent en révision le lendemain
   assert.equal(stats.body.weak[0].lessonId, 'a-ou-a');
 
   nextDay();
+  assert.equal((await call('/v2/me')).body.reviews.due, 1);
   const review = await play({ kind: 'review' });
   assert.equal(review.started.exercises[0].id, failedId);
   assert.equal(review.started.stepCost, 1);

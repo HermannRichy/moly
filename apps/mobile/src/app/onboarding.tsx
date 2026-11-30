@@ -6,7 +6,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Body, Button, Card, CircleButton, Coq, Display, Dots, Grain, Heading, Medal } from '@/components/ui';
 import { formatTime } from '@/lib/dates';
-import { type Pace, useApp } from '@/store/AppState';
+import { useGame } from '@/store/Game';
+
+type Pace = 'express' | 'complet';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BLUE, BLUE_DARK, fonts } from '@/theme/tokens';
 
@@ -18,14 +20,14 @@ const PRESETS = [
 
 export default function Onboarding() {
   const { t } = useTheme();
-  const { data, update } = useApp();
+  const { me, updateProfile } = useGame();
   const insets = useSafeAreaInsets();
   const [step, setStep] = useState(0);
-  const [minutes, setMinutes] = useState(data.reminderMinutes);
-  const [pace, setPace] = useState<Pace>(data.pace);
+  const [minutes, setMinutes] = useState(me?.reminderMinutes ?? 450);
+  const [pace, setPace] = useState<Pace>(me?.pace ?? 'complet');
 
   const finish = () => {
-    update({ onboarded: true, reminderMinutes: minutes, pace });
+    updateProfile({ onboarded: true, reminderMinutes: minutes, pace }).catch(() => {});
     router.replace('/accueil');
   };
   const shift = (delta: number) => setMinutes((m) => (m + delta + 1440) % 1440);
@@ -115,8 +117,8 @@ export default function Onboarding() {
             </View>
             <Card radius={24} style={{ paddingVertical: 16, paddingHorizontal: 18, gap: 10 }}>
               {(pace === 'complet'
-                ? ['Une règle à réviser', 'Un mini-quiz de quatre exercices', "L'expression du jour"]
-                : ['Une règle à réviser', 'Deux exercices éclair']
+                ? ['Une règle expliquée en détail', 'Six exercices, dont des mises en situation', 'Environ 21 points d’énergie']
+                : ['Une règle expliquée en détail', 'Trois exercices tirés au hasard', 'Environ 12 points d’énergie']
               ).map((line) => (
                 <View key={line} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                   <IconCheck size={20} color={t.blueText} strokeWidth={3} />

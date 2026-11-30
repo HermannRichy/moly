@@ -7,7 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { CLERK_PUBLISHABLE_KEY } from '@/config';
-import { AppStateProvider, useApp } from '@/store/AppState';
+import { GameProvider } from '@/store/Game';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 
 SplashScreen.preventAutoHideAsync();
@@ -26,23 +26,20 @@ export default function RootLayout() {
   return (
     <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY} tokenCache={tokenCache}>
       <ThemeProvider>
-        <AppStateProvider>
+        <GameProvider>
           <Shell />
-        </AppStateProvider>
+        </GameProvider>
       </ThemeProvider>
     </ClerkProvider>
   );
 }
 
 function Shell() {
-  const { ready } = useApp();
   const { t } = useTheme();
 
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync();
-  }, [ready]);
-
-  if (!ready) return null;
+    SplashScreen.hideAsync();
+  }, []);
 
   return (
     <>
@@ -53,11 +50,19 @@ function Shell() {
         <Stack.Screen name="onboarding" />
         <Stack.Screen name="accueil" options={{ animation: 'none' }} />
         <Stack.Screen name="carte" options={{ animation: 'none' }} />
+        <Stack.Screen name="ligue" options={{ animation: 'none' }} />
         <Stack.Screen name="revisions" options={{ animation: 'none' }} />
         <Stack.Screen name="profil" options={{ animation: 'none' }} />
         <Stack.Screen name="reglages" />
+        <Stack.Screen name="expressions" />
+        <Stack.Screen name="boutique" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="energie" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="lecon/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
+        <Stack.Screen name="revision" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
+        <Stack.Screen name="defi/[act]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="resultat" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="serie" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="coffre" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack>
     </>
   );

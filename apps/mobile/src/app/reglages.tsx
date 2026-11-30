@@ -8,7 +8,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Body, Card, CircleButton, Display, Heading, Label } from '@/components/ui';
 import { formatTime } from '@/lib/dates';
 import { buzz, playSound } from '@/lib/feedback';
-import { type Pace, useApp } from '@/store/AppState';
+import { useGame } from '@/store/Game';
+
+type Pace = 'express' | 'complet';
 import { type ThemeMode, useTheme } from '@/theme/ThemeProvider';
 import { BLUE, fonts } from '@/theme/tokens';
 
@@ -18,8 +20,8 @@ const MODES: { value: ThemeMode; label: string }[] = [
   { value: 'auto', label: 'Auto' },
 ];
 const PACES: { value: Pace; label: string }[] = [
-  { value: 'express', label: 'Express · 2 min' },
-  { value: 'complet', label: 'Complet · 5 min' },
+  { value: 'express', label: 'Express · 3 exercices' },
+  { value: 'complet', label: 'Complet · 6 exercices' },
 ];
 
 function Segmented<T extends string>({ options, value, onChange, label }: { options: { value: T; label: string }[]; value: T; onChange: (value: T) => void; label: string }) {
@@ -48,7 +50,15 @@ function Segmented<T extends string>({ options, value, onChange, label }: { opti
 
 export default function Reglages() {
   const { t, mode, setMode, sounds, setSounds, haptics, setHaptics } = useTheme();
-  const { data, update, deleteAccount } = useApp();
+  const { me, updateProfile, api } = useGame();
+  const data = { pace: me?.pace ?? 'complet', reminderMinutes: me?.reminderMinutes ?? 450 };
+  const update = (patch: { pace?: Pace; reminderMinutes?: number }) => {
+    updateProfile(patch).catch(() => Alert.alert('Réglage non enregistré', 'Vérifiez votre connexion, puis réessayez.'));
+  };
+  const deleteAccount = () =>
+    api('/v2/me', { method: 'DELETE' })
+      .then(() => true)
+      .catch(() => false);
   const { signOut } = useAuth();
   const insets = useSafeAreaInsets();
   const [busy, setBusy] = useState(false);

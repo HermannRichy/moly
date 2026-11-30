@@ -1,14 +1,15 @@
-import { IconFlameFilled, IconStarFilled } from '@tabler/icons-react-native';
+import { IconDiamondFilled, IconFlameFilled } from '@tabler/icons-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { BounceIn, Easing, FadeInDown, useAnimatedStyle, useSharedValue, withDelay, withTiming, ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { GEM } from '@/components/game';
 import { Body, Button, Coq, Display, Heading, ProgressBar, Stage, Tile } from '@/components/ui';
 import { playSound } from '@/lib/feedback';
-import { levelOf } from '@/lib/levels';
-import { useApp } from '@/store/AppState';
+import type { Outcome } from '@/lib/v2';
+import { useGame } from '@/store/Game';
 import { useTheme } from '@/theme/ThemeProvider';
 import { BLUE, fonts } from '@/theme/tokens';
 
@@ -24,110 +25,107 @@ const CONFETTI = [
 ];
 
 export default function Resultat() {
-  const params = useLocalSearchParams<{ correct: string; total: string; xp: string; streak: string; badge: string; level: string; lesson: string }>();
+  const params = useLocalSearchParams<{ data: string; lesson: string }>();
+  const outcome = JSON.parse(params.data ?? '{}') as Outcome;
   const { t } = useTheme();
-  const { data } = useApp();
+  const { me } = useGame();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const stage = Math.min(300, Math.round(height * 0.36));
+  const failedChallenge = outcome.kind === 'challenge' && outcome.passed === false;
 
-  const correct = Number(params.correct ?? 0);
-  const total = Number(params.total ?? 0);
-  const xp = Number(params.xp ?? 0);
-  const streak = Number(params.streak ?? 0);
-  const level = levelOf(data.xp);
-  const perfect = correct === total;
-  const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
-  const leveledUp = Boolean(params.level);
-
-  // Les XP gagnés se comptent à l'écran, puis le son du niveau suit celui de fin de leçon.
   const [shownXp, setShownXp] = useState(0);
   useEffect(() => {
-    playSound('fin');
-    const levelTimer = leveledUp ? setTimeout(() => playSound('niveau'), 1100) : undefined;
-    const steps = 20;
+    playSound(failedChallenge ? 'erreur' : 'fin');
+    const levelTimer = outcome.newLevel ? setTimeout(() => playSound('niveau'), 1100) : undefined;
     let i = 0;
     const counter = setInterval(() => {
       i += 1;
-      setShownXp(Math.round((xp * i) / steps));
-      if (i >= steps) clearInterval(counter);
+      setShownXp(Math.round((outcome.xp * i) / 20));
+      if (i >= 20) clearInterval(counter);
     }, 35);
     return () => {
       clearInterval(counter);
       if (levelTimer) clearTimeout(levelTimer);
     };
-  }, [xp, leveledUp]);
+  }, [outcome.xp, outcome.newLevel, failedChallenge]);
+
+  const proceed = () => {
+    if (outcome.streakExtended) router.replace('/serie');
+    else if ((me?.pendingRewards.length ?? 0) > 0) router.replace('/coffre');
+    else router.replace('/accueil');
+  };
+
+  const title =
+    outcome.kind === 'challenge' ? (outcome.passed ? { lead: 'Défi', main: 'réussi !' } : { lead: 'Presque', main: 'au bout !' }) : outcome.kind === 'review' ? { lead: 'Révision', main: 'terminée !' } : { lead: 'Leçon', main: 'terminée !' };
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
       <Stage height={stage + insets.top}>
-        <View style={{ position: 'absolute', left: 0, right: 0, top: insets.top - 20, bottom: 0, alignItems: 'center' }}>
-          <View style={{ width: 390, flex: 1 }}>
-            {CONFETTI.map((c, i) => (
-              <Confetto key={i} index={i} {...c} />
-            ))}
-            <View style={{ position: 'absolute', left: 22, top: 128, transform: [{ rotate: '-10deg' }], paddingHorizontal: 16, paddingTop: 6, paddingBottom: 4, borderRadius: 18, backgroundColor: '#0A0A0A' }}>
-              <Display size={34} color="#FFFFFF">
-                +{shownXp} XP
-              </Display>
-            </View>
-            <View style={{ position: 'absolute', right: 24, top: 104, transform: [{ rotate: '9deg' }], paddingHorizontal: 16, paddingTop: 6, paddingBottom: 4, borderRadius: 18, backgroundColor: '#FFFFFF' }}>
-              <Display size={34} color="#0A0A0A">
-                {percent} %
-              </Display>
+        {failedChallenge ? null : (
+          <View style={{ position: 'absolute', left: 0, right: 0, top: insets.top - 20, bottom: 0, alignItems: 'center' }}>
+            <View style={{ width: 390, flex: 1 }}>
+              {CONFETTI.map((c, i) => (
+                <Confetto key={i} index={i} {...c} />
+              ))}
+              <View style={{ position: 'absolute', left: 22, top: 128, transform: [{ rotate: '-10deg' }], paddingHorizontal: 16, paddingTop: 6, paddingBottom: 4, borderRadius: 18, backgroundColor: '#0A0A0A' }}>
+                <Display size={34} color="#FFFFFF">
+                  +{shownXp} XP
+                </Display>
+              </View>
+              <View style={{ position: 'absolute', right: 24, top: 104, transform: [{ rotate: '9deg' }], paddingHorizontal: 16, paddingTop: 6, paddingBottom: 4, borderRadius: 18, backgroundColor: '#FFFFFF' }}>
+                <Display size={34} color="#0A0A0A">
+                  {outcome.percent} %
+                </Display>
+              </View>
             </View>
           </View>
-        </View>
+        )}
         <Animated.View entering={BounceIn.delay(120).duration(700)} style={{ position: 'absolute', left: 0, right: 0, bottom: 12, alignItems: 'center' }}>
-          <Coq size={Math.min(200, Math.round(stage * 0.66))} mood={perfect ? 'proud' : 'happy'} />
+          <Coq size={Math.min(200, Math.round(stage * 0.66))} mood={failedChallenge ? 'kind' : outcome.percent === 100 ? 'proud' : 'happy'} />
         </Animated.View>
       </Stage>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingTop: 2, paddingBottom: insets.bottom + 12, gap: 12 }}>
-        <Heading lead="Leçon" main="terminée !" size={46} center />
-        {leveledUp ? (
-          <Animated.View
-            entering={ZoomIn.delay(900).springify()}
-            accessibilityLiveRegion="polite"
-            style={{ paddingVertical: 12, paddingHorizontal: 16, borderRadius: 24, backgroundColor: BLUE, alignItems: 'center' }}>
+        <Heading lead={title.lead} main={title.main} size={46} center />
+        {failedChallenge ? (
+          <Body color={t.muted} style={{ textAlign: 'center' }}>
+            {`${outcome.correct} bonnes réponses sur ${outcome.total}. Révisez un peu, puis retentez le défi.`}
+          </Body>
+        ) : null}
+        {outcome.newLevel ? (
+          <Animated.View entering={ZoomIn.delay(900).springify()} accessibilityLiveRegion="polite" style={{ paddingVertical: 12, paddingHorizontal: 16, borderRadius: 24, backgroundColor: BLUE, alignItems: 'center' }}>
             <Text style={{ fontFamily: fonts.semibold, fontSize: 13, letterSpacing: 1, textTransform: 'uppercase', color: '#FFFFFF' }}>Niveau supérieur</Text>
             <Display size={30} color="#FFFFFF">
-              {params.level}
+              {`Niveau ${outcome.newLevel.level} · ${outcome.newLevel.title}`}
             </Display>
           </Animated.View>
         ) : null}
         <Animated.View entering={FadeInDown.delay(250).duration(380)} style={{ flexDirection: 'row', gap: 10 }}>
-          <Tile big={`${percent} %`} small="bonnes réponses" />
-          <Tile big={`+${xp}`} small="XP gagnés" />
-          <Tile big={String(streak)} small={streak > 1 ? 'jours de série' : 'jour de série'} icon={<IconFlameFilled size={22} color={t.blueText} />} />
+          <Tile big={`${outcome.percent} %`} small="bonnes réponses" />
+          <Tile big={`+${outcome.xp}`} small="XP gagnés" />
+          {outcome.gems > 0 ? (
+            <Tile big={`+${outcome.gems}`} small="gemmes" icon={<IconDiamondFilled size={20} color={GEM} />} />
+          ) : (
+            <Tile big={String(outcome.streak)} small={outcome.streak > 1 ? 'jours de série' : 'jour de série'} icon={<IconFlameFilled size={22} color={t.blueText} />} />
+          )}
         </Animated.View>
-        {params.badge ? (
-          <View style={{ paddingHorizontal: 16, paddingVertical: 14, borderRadius: 24, backgroundColor: t.invBg, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-            <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: BLUE, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-8deg' }] }}>
-              <IconStarFilled size={24} color="#FFFFFF" />
+        {me ? (
+          <View style={{ gap: 6 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Body size={14} weight="semibold">{`Niveau ${me.level.level} · ${me.level.title}`}</Body>
+              {me.level.needed ? (
+                <Body size={14} color={t.muted}>
+                  {`${me.level.current} / ${me.level.needed} XP`}
+                </Body>
+              ) : null}
             </View>
-            <View>
-              <Text style={{ fontFamily: fonts.semibold, fontSize: 13, letterSpacing: 1, textTransform: 'uppercase', color: t.invMuted }}>Nouveau badge</Text>
-              <Body size={17} weight="semibold" color={t.invFg}>
-                {params.badge}
-              </Body>
-            </View>
+            <ProgressBar value={me.level.current} max={me.level.needed ?? me.level.current} />
           </View>
         ) : null}
-        <View style={{ gap: 6 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Body size={14} weight="semibold">
-              Niveau {level.level} · {level.name}
-            </Body>
-            <Body size={14} color={t.muted}>
-              {level.current} / {level.needed} XP
-            </Body>
-          </View>
-          <ProgressBar value={level.current} max={level.needed} />
-        </View>
         <View style={{ flex: 1 }} />
-        <Button label="Continuer" onPress={() => router.replace('/accueil')} />
-        {!perfect && params.lesson ? (
+        <Button label="Continuer" onPress={proceed} />
+        {outcome.percent < 100 && params.lesson ? (
           <Button label="Refaire la leçon" kind="ghost" onPress={() => router.replace({ pathname: '/lecon/[id]', params: { id: params.lesson } })} />
         ) : null}
       </ScrollView>
